@@ -159,8 +159,8 @@ def form_section(kicker, h2, lede, form, cream=False):
       <h2 data-rv>{h2}</h2>
       <p class="lede" data-rv>{lede}</p>
       <div class="reachrow" data-rv style="max-width:420px">
-        <a class="reach" href="tel:+18645588440"><span><b>Call</b>864-558-8440</span></a>
-        <a class="reach" href="sms:+18645588440?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20"><span><b>Text</b>Most people start here</span></a>
+        <a class="reach" href="tel:+18643653335"><span><b>Call</b>864-365-3335</span></a>
+        <a class="reach" href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20"><span><b>Text</b>Most people start here</span></a>
       </div>
     </div>
     {form}
@@ -251,7 +251,7 @@ LD = """{
   "alternateName":"RcoWealth",
   "description":"Veteran-owned, 100% virtual wealth management: investment management, retirement income, financial planning, and protection planning.",
   "url":"https://rcowealth.com",
-  "telephone":"+1-864-558-8440",
+  "telephone":"+1-864-365-3335",
   "email":"info@rcowealth.com",
   "areaServed":[
     {"@type":"City","name":"Greenville","containedInPlace":{"@type":"State","name":"South Carolina"}},
@@ -350,8 +350,8 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
 {nav}
     </nav>
     <span class="hdreach">
-      <a class="callbtn" href="sms:+18645588440?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20" aria-label="Text Rae &amp; Co Capital">Text</a>
-      <a class="callbtn" href="tel:+18645588440">864-558-8440</a>
+      <a class="callbtn" href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20" aria-label="Text Rae &amp; Co Capital">Text</a>
+      <a class="callbtn" href="tel:+18643653335">864-365-3335</a>
     </span>
   </div>
 </header>
@@ -398,8 +398,8 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
   </div>
 </footer>
 <nav class="stick" aria-label="Quick actions">
-  <a href="tel:+18645588440">Call</a>
-  <a href="sms:+18645588440?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20">Text</a>
+  <a href="tel:+18643653335">Call</a>
+  <a href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20">Text</a>
   <a class="go" href="{'#see-rates' if slug == 'life-insurance-quote.html' else '/life-insurance-quote.html'}">See my rates</a>
 </nav>
 <script src="rco.js?v={asset_v('rco.js')}"></script>
@@ -593,7 +593,7 @@ CALC_LD = _json.dumps({
   "operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
   "url":"https://rcowealth.com/life-insurance-calculator.html",
   "description":"Free calculator that estimates how much life insurance coverage a household needs, with no contact information required.",
-  "provider":{"@type":"FinancialService","name":"Rae & Co Capital, LLC","telephone":"+1-864-558-8440",
+  "provider":{"@type":"FinancialService","name":"Rae & Co Capital, LLC","telephone":"+1-864-365-3335",
               "areaServed":{"@type":"State","name":"South Carolina"},"url":"https://rcowealth.com"}},
   separators=(",", ":"))
 
@@ -616,10 +616,10 @@ def geo_ld(slug):
            "name":f"{stype} in {city}, SC",
            "url":f"{ORIGIN}/{slug}",
            "provider":{"@type":"FinancialService","name":"Rae & Co Capital, LLC","url":ORIGIN,
-                       "telephone":"+1-864-558-8440"},
+                       "telephone":"+1-864-365-3335"},
            "areaServed":area + [{"@type":"State","name":"South Carolina"}],
            "availableChannel":{"@type":"ServiceChannel","serviceUrl":f"{ORIGIN}/{slug}",
-                               "servicePhone":"+1-864-558-8440","availableLanguage":"en"}}
+                               "servicePhone":"+1-864-365-3335","availableLanguage":"en"}}
     bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
            {"@type":"ListItem","position":1,"name":"Home","item":ORIGIN+"/"},
            {"@type":"ListItem","position":2,"name":"Services","item":ORIGIN+"/services.html"},
@@ -642,7 +642,7 @@ HOME = """
     <div>
       <h1 style="font-size:clamp(38px,4.6vw,64px);line-height:1.04">Life insurance and financial planning for families in the Upstate.</h1>
       <p class="lede">I am Tyler Krause, a Marine Corps veteran and Series 65 investment adviser in Greenville County. I help families, veterans and business owners get the right amount of life insurance at a fair price, keep their investments at Schwab in their own name, and plan retirement with their real numbers.</p>
-      <p class="lede">You can price coverage on this site yourself in about ten minutes. Or call or text me at <a href="tel:+18645588440" style="color:var(--ink);font-weight:700;text-decoration:none;box-shadow:inset 0 -2px 0 var(--gold)">864-558-8440</a>.</p>
+      <p class="lede">You can price coverage on this site yourself in about ten minutes. Or call or text me at <a href="tel:+18643653335" style="color:var(--ink);font-weight:700;text-decoration:none;box-shadow:inset 0 -2px 0 var(--gold)">864-365-3335</a>.</p>
       <div class="acts">
         <a class="btn btn-gold" href="/life-insurance-quote.html">See my rates <span class="arr">&rarr;</span></a>
         <a class="btn-line" href="planning.html">Planning fees</a>
@@ -978,7 +978,7 @@ PLANNING = """
     <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08">Not sure which one?</h2>
     <p class="lede" style="margin-left:auto;margin-right:auto">Most households pick Household. If you have one or two questions, Foundations is enough. If in doubt, text me a sentence about your situation and I will tell you the cheaper answer when it is the right one.</p>
     <div class="acts" style="justify-content:center">
-      <a class="btn btn-ink" href="sms:+18645588440?&amp;body=Hi%20Tyler%2C%20not%20sure%20which%20planning%20tier%20fits.%20My%20situation%3A%20">Text me which one fits <span class="arr">&rarr;</span></a>
+      <a class="btn btn-ink" href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20not%20sure%20which%20planning%20tier%20fits.%20My%20situation%3A%20">Text me which one fits <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="wealth.html">Or see ongoing management</a>
     </div>
   </div>
@@ -1081,11 +1081,11 @@ CONTACT = """
       <p class="lede">Tell me what is on your mind and I will tell you whether I can help. If the answer is that you do not need me yet, that is the answer you will get. There is no pitch and no sales team.</p>
       <div data-rv>
       <div class="reachrow">
-        <a class="reach" href="tel:+18645588440">
+        <a class="reach" href="tel:+18643653335">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-          <span><b>Call</b>864-558-8440</span>
+          <span><b>Call</b>864-365-3335</span>
         </a>
-        <a class="reach" href="sms:+18645588440?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20">
+        <a class="reach" href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-2.8-.4L3 21l1.6-4.1A8.2 8.2 0 0 1 3.6 11 8.4 8.4 0 0 1 12 3h.5a8.4 8.4 0 0 1 8.5 8z"/></svg>
           <span><b>Text</b>Most people start here</span>
         </a>
@@ -1161,7 +1161,7 @@ PRIVACY = legal_page("Privacy Policy","Legal",[
  ("How we use it","To respond to you, to provide the services you engage us for, and to meet our record-keeping obligations as a registered investment adviser."),
  ("Who else sees it","Only the parties needed to deliver the service: the custodian holding your accounts, an insurance carrier or the BackNine quoting platform processing an application you chose to start, and the service providers that host this site, run the analytics above, or deliver our email and text messages. Each has its own privacy practices."),
  ("Text messages and calls","If you tick the consent box on a form, we may text or call you at the number you gave about your request. Message frequency varies. Message and data rates may apply. Reply STOP to any text to end messages and HELP for help. Consent is not a condition of working with Rae &amp; Co Capital."),
- ("Your choices","You can ask what we hold about you, ask us to correct or delete it, or opt out of marketing messages at any time by replying to any message, emailing info@rcowealth.com, or calling 864-558-8440. You can block or clear cookies in your browser, and you can manage ad personalization at Google&rsquo;s Ads Settings and in your Meta ad preferences."),
+ ("Your choices","You can ask what we hold about you, ask us to correct or delete it, or opt out of marketing messages at any time by replying to any message, emailing info@rcowealth.com, or calling 864-365-3335. You can block or clear cookies in your browser, and you can manage ad personalization at Google&rsquo;s Ads Settings and in your Meta ad preferences."),
  ("Security","Do not send account numbers, policy numbers, passwords, Social Security numbers, or other sensitive financial data through any website form. Use the secure channels we set up with you instead."),
  ("Updates","This policy was last updated October 29, 2026. If it changes, the new version is posted here with a new date."),
 ])
@@ -1362,10 +1362,10 @@ THANKYOU = """
 <section class="section" style="padding-bottom:0">
   <div class="wrap" style="max-width:760px">
     <h1 style="font-size:clamp(38px,4.6vw,64px);line-height:1.06">Thank you. Your note is with me.</h1>
-    <p class="lede">It did not go to a queue. I read them myself and reply personally, usually the same day. If it is urgent, text 864-558-8440 and you will get me faster.</p>
+    <p class="lede">It did not go to a queue. I read them myself and reply personally, usually the same day. If it is urgent, text 864-365-3335 and you will get me faster.</p>
     <div class="reachrow" data-rv style="max-width:420px">
-      <a class="reach" href="tel:+18645588440"><span><b>Call</b>864-558-8440</span></a>
-      <a class="reach" href="sms:+18645588440?&amp;body=Hi%20Tyler%2C%20I%20just%20sent%20a%20note%20about%20"><span><b>Text</b>Usually the fastest</span></a>
+      <a class="reach" href="tel:+18643653335"><span><b>Call</b>864-365-3335</span></a>
+      <a class="reach" href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20just%20sent%20a%20note%20about%20"><span><b>Text</b>Usually the fastest</span></a>
     </div>
   </div>
 </section>
@@ -1430,7 +1430,7 @@ QUOTE = f"""
       <div class="card"><h3>3. Apply and e-sign</h3><p>In the same sitting if you want. The carrier underwrites after that, and nothing is in force until the policy is issued and the first premium is paid.</p></div>
     </div>
     <div class="callout" style="margin-top:30px"><b>If the quoter will not load</b>
-      Some office networks block it. <a href="{B9}&amp;utm_content=quote_fallback" target="_blank" rel="noopener">Open it in a new window</a>, or text 864-558-8440 and I will send pricing by hand.</div>
+      Some office networks block it. <a href="{B9}&amp;utm_content=quote_fallback" target="_blank" rel="noopener">Open it in a new window</a>, or text 864-365-3335 and I will send pricing by hand.</div>
     <p style="margin:26px 0 0;max-width:78ch;font:400 13px/1.7 var(--sans);color:var(--muted)">Quoting and applications are processed through BackNine Insurance. Pricing shown is an estimate, not a binding offer. All coverage is subject to underwriting and carrier approval, and final rates may differ from quoted rates. Rae &amp; Co Capital receives a commission on insurance placed, a conflict of interest that is disclosed. Rae &amp; Co Capital is licensed for life insurance in South Carolina; availability elsewhere depends on licensing and carrier approval.</p>
   </div>
 </section>
@@ -1896,7 +1896,7 @@ GEO += [
   [("Is the group life insurance at BMW or a supplier enough?",
     "It is a good start and almost never the whole answer. Group plans pay a multiple of base salary, not of what the household actually earns with overtime, and the coverage ends or converts at a higher price when you leave. Compare the group number to your mortgage plus the years of income your family would need. The <a href=\"life-insurance-calculator.html\">calculator</a> does the arithmetic in a minute."),
    ("I work rotating shifts. Can I do this without a daytime phone call?",
-    "Yes. The quote tool runs any hour, shows real carrier pricing, and lets you apply and e-sign in the same sitting. I review every application before it goes to the carrier. If you want to talk, text 864-558-8440 and we will find a time that fits the rotation."),
+    "Yes. The quote tool runs any hour, shows real carrier pricing, and lets you apply and e-sign in the same sitting. I review every application before it goes to the carrier. If you want to talk, text 864-365-3335 and we will find a time that fits the rotation."),
    ("Should I buy supplemental coverage through work or my own policy?",
     "Price both. Supplemental group life is convenient and needs no exam, but it is usually priced in age bands that step up every five years and it ends when the job does. A personal term policy is priced once at today's age and health and comes with you. For a healthy worker under about 45, the personal policy is often cheaper for the same amount. The quote shows you the number for your situation."),
    ("Does an injury or disability claim affect my group life?",
@@ -2158,7 +2158,7 @@ BRIDGE = """
           <li>Sign the written planning agreement, which I email you the same day.</li>
           <li>Meet for discovery. It is part of the work, not a sales call you have to pass first.</li>
         </ul>
-        <p style="margin:14px 0 0;font:400 12.5px/1.6 var(--sans);color:var(--muted)">One-time engagement completed within six months, not a subscription. If we stop early, any unearned prepaid portion is returned. Questions first? Text 864-558-8440.</p>
+        <p style="margin:14px 0 0;font:400 12.5px/1.6 var(--sans);color:var(--muted)">One-time engagement completed within six months, not a subscription. If we stop early, any unearned prepaid portion is returned. Questions first? Text 864-365-3335.</p>
       </div>
     </div>
     <div>
@@ -2352,7 +2352,7 @@ PAGES = [
  ("protection.html","Life Insurance, Disability and Long-Term Care Explained | Rae &amp; Co Capital","Term, disability income, whole and universal life, indexed universal life, long-term care and final expense, each explained plainly by a Greenville SC adviser. Quote term from 40+ carriers online.",PROTECTION),
  ("planning.html","Flat-Fee Financial Planning, Greenville SC | Rae &amp; Co Capital","A written financial plan for a flat fee of $750, $2,000 or $3,000 from a Series 65 adviser in Greenville County. Prices and deliverables published. Pay by card and start today.",PLANNING),
  ("advisor.html","About Tyler Krause | Rae &amp; Co Capital, Greenville SC","Tyler Krause is a Marine Corps veteran, Series 65 investment adviser and licensed life insurance agent in Greenville, South Carolina. One adviser, no handoffs. Fees and conflicts published.",ADVISOR),
- ("contact.html","Contact Tyler Krause | Rae &amp; Co Capital, Greenville SC","Call or text 864-558-8440, book a time, or send a note. Tyler Krause answers himself, usually the same day. Greenville, South Carolina, by phone and video statewide.",CONTACT),
+ ("contact.html","Contact Tyler Krause | Rae &amp; Co Capital, Greenville SC","Call or text 864-365-3335, book a time, or send a note. Tyler Krause answers himself, usually the same day. Greenville, South Carolina, by phone and video statewide.",CONTACT),
  ("disclosures.html","Disclosures | Rae &amp; Co Capital","Registration, risk, fees and conflicts, stated plainly.",DISCLOSURES),
  ("form-crs.html","Form CRS Summary | Rae &amp; Co Capital","Relationship summary, services, fees and conflicts.",FORMCRS),
  ("privacy.html","Privacy Policy | Rae &amp; Co Capital","What we collect, how it is used, and what we never do with it.",PRIVACY),
