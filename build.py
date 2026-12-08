@@ -443,6 +443,7 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
         <a href="form-crs.html">Form CRS</a>
         <a href="/form-crs.pdf" target="_blank" rel="noopener">Form CRS (PDF)</a>
         <a href="privacy.html">Privacy</a>
+        <a href="sms-terms.html">Text terms</a>
         <a href="client-login.html">Client login</a>
       </nav>
     </div>
@@ -1215,7 +1216,18 @@ PRIVACY = legal_page("Privacy Policy","Legal",[
  ("Text messages and calls","If you tick the consent box on a form, we may text or call you at the number you gave about your request. Message frequency varies. Message and data rates may apply. Reply STOP to any text to end messages and HELP for help. Consent is not a condition of working with Rae &amp; Co Capital. We never share your mobile number or text consent with third parties or affiliates for their marketing."),
  ("Your choices","You can ask what we hold about you, ask us to correct or delete it, or opt out of marketing messages at any time by replying to any message, emailing info@rcowealth.com, or calling 864-365-3335. You can block or clear cookies in your browser, and you can manage ad personalization at Google&rsquo;s Ads Settings and in your Meta ad preferences."),
  ("Security","Do not send account numbers, policy numbers, passwords, Social Security numbers, or other sensitive financial data through any website form. Use the secure channels we set up with you instead."),
- ("Updates","This policy was last updated October 29, 2026. If it changes, the new version is posted here with a new date."),
+ ("Updates","This policy was last updated December 8, 2026. If it changes, the new version is posted here with a new date."),
+])
+
+SMSTERMS = legal_page("Text Message Terms","Legal",[
+ ("The program","Rae &amp; Co Capital texts people who ask to hear from us, from our business line 864-365-3335. Texts confirm, remind, move or cancel meetings you booked and answer questions you sent us. We do not send marketing blasts and we never text purchased lists."),
+ ("How you opt in","You opt in by ticking the optional text consent box on a form on this site, by saying yes when we offer a text confirmation on a call, or by texting us first. Consent is not a condition of working with Rae &amp; Co Capital or buying anything."),
+ ("How often","Message frequency varies with your meetings and questions. Most people get a few texts a month or fewer."),
+ ("Cost","Message and data rates may apply, based on your mobile plan. Rae &amp; Co Capital does not charge for texts."),
+ ("Stop or get help","Reply STOP to any text to end messages. You will get one reply confirming you are unsubscribed. Reply HELP for help, or call 864-365-3335 or email info@rcowealth.com."),
+ ("Carriers","Mobile carriers are not liable for delayed or undelivered messages."),
+ ("Privacy","We never share your mobile number or text consent with third parties or affiliates for their marketing. See our <a href='privacy.html'>privacy policy</a> for how we handle your information."),
+ ("Updates","These terms were last updated December 8, 2026."),
 ])
 
 CLIENTLOGIN = legal_page("Client access","Portals",[
@@ -2465,6 +2477,7 @@ PAGES = [
  ("disclosures.html","Disclosures | Rae &amp; Co Capital","Registration, risk, fees and conflicts, stated plainly.",DISCLOSURES),
  ("form-crs.html","Form CRS Summary | Rae &amp; Co Capital","Relationship summary, services, fees and conflicts.",FORMCRS),
  ("privacy.html","Privacy Policy | Rae &amp; Co Capital","What we collect, how it is used, and what we never do with it.",PRIVACY),
+ ("sms-terms.html","Text Message Terms | Rae &amp; Co Capital","How texts from Rae &amp; Co Capital work, how often they come, and how to stop them.",SMSTERMS),
  ("client-login.html","Client Access | Rae &amp; Co Capital","Go to your custodian or carrier portal directly.",CLIENTLOGIN),
  ("life-insurance-calculator.html","Life Insurance Calculator | Rae &amp; Co Capital","Drag the sliders and see your coverage gap. No name, no email, no signup.",CALCULATOR),
  ("types-of-life-insurance.html","Types of Life Insurance, Explained Plainly | Rae &amp; Co Capital","Term, whole, universal, IUL, disability income, long-term care, term variants and final expense. What each solves, what it costs you, and when it is the wrong tool.",types_page()),
