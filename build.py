@@ -278,6 +278,58 @@ NOINDEX = {"start-plan.html", "thank-you.html", "thank-you-worksheet.html", "tha
 # Page-specific inline scripts, appended after the tracking scripts. Keyed by
 # slug so a hand edit to a generated page can never be the only copy again.
 PAGE_SCRIPTS = {
+ "book.html": """<script>
+(function () {
+  var API = 'https://mac-mini.tail34488a.ts.net/api/book';
+  var types = document.querySelectorAll('.bk-type'), daysEl = document.getElementById('bkDays'),
+      timesWrap = document.getElementById('bkTimesWrap'), timesEl = document.getElementById('bkTimes'),
+      form = document.getElementById('bkForm'), err = document.getElementById('bkErr'),
+      done = document.getElementById('bkDone'), summary = document.getElementById('bkSummary'),
+      submit = document.getElementById('bkSubmit');
+  var state = { type: null, start: null, label: '', title: '' };
+  var fallback = 'Online booking is not answering right now. Call or text <a href="tel:+18643653335">864-365-3335</a> and I will set it up.';
+  function press(list, el) { Array.prototype.forEach.call(list, function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); }); }
+  function btn(text, onClick) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', function () { onClick(b); }); return b; }
+  function load(type) {
+    state.type = type; state.start = null; form.hidden = true; timesWrap.hidden = true; done.hidden = true;
+    press(types, document.querySelector('.bk-type[data-type="' + type + '"]'));
+    daysEl.innerHTML = '<p class="bk-note">Loading open times&hellip;</p>';
+    fetch(API + '/slots?type=' + encodeURIComponent(type)).then(function (r) { return r.json(); }).then(function (d) {
+      state.title = d.title || '';
+      daysEl.innerHTML = '';
+      if (!d.days || !d.days.length) { daysEl.innerHTML = '<p class="bk-note">' + (d.unavailable ? fallback : 'No open times in the next three weeks. Call or text <a href="tel:+18643653335">864-365-3335</a> and we will find one.') + '</p>'; return; }
+      d.days.forEach(function (day) {
+        daysEl.appendChild(btn(day.label, function (b) {
+          press(daysEl.querySelectorAll('button'), b); timesEl.innerHTML = ''; timesWrap.hidden = false; form.hidden = true;
+          day.slots.forEach(function (s) {
+            timesEl.appendChild(btn(s.label, function (tb) {
+              press(timesEl.querySelectorAll('button'), tb); state.start = s.start; state.label = day.label + ' at ' + s.label;
+              summary.textContent = state.title + ', ' + state.label + ' Eastern'; form.hidden = false; err.hidden = true;
+              form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }));
+          });
+        }));
+      });
+    }).catch(function () { daysEl.innerHTML = '<p class="bk-note">' + fallback + '</p>'; });
+  }
+  Array.prototype.forEach.call(types, function (b) { b.addEventListener('click', function () { load(b.getAttribute('data-type')); }); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (!state.start) return;
+    var body = new URLSearchParams(new FormData(form)); body.set('type', state.type); body.set('start', state.start);
+    submit.disabled = true; err.hidden = true;
+    fetch(API, { method: 'POST', body: body }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (x) {
+      submit.disabled = false;
+      if (!x.ok || !x.d.ok) { err.textContent = (x.d && x.d.error) || 'That did not go through. Please try again.'; err.hidden = false; if (x.d && /taken/.test(x.d.error || '')) load(state.type); return; }
+      form.hidden = true; timesWrap.hidden = true; daysEl.innerHTML = '';
+      done.innerHTML = '<b>You are booked.</b> ' + x.d.title + ', ' + x.d.when + '. The Zoom link and a calendar invite are on their way to your email.' + (x.d.join_url ? ' <a href="' + x.d.join_url + '" target="_blank" rel="noopener">Zoom link</a>' : '');
+      done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function () { submit.disabled = false; err.innerHTML = fallback; err.hidden = false; });
+  });
+  var q = new URLSearchParams(location.search).get('type');
+  load(['intro', 'life', 'protection', 'quarterly'].indexOf(q) >= 0 ? q : 'intro');
+})();
+</script>
+""",
  "life-insurance-quote.html": """<script>
 // Stash the rates-form details so your-rates.html can prefill the embedded quoter.
 (function () {
@@ -749,7 +801,7 @@ WEALTH = """
     <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06;max-width:22ch">Investment management and retirement income, at Schwab, in your name.</h1>
     <p class="lede">The fee is 1% per year of the assets I manage, with a $750 annual minimum, and financial planning is included. Most of the work is not picking funds. It is deciding which account to draw from first, when to take Social Security, how much cash to hold so a bad year does not force a sale, and not selling at the bottom.</p>
     <div class="acts">
-      <a class="btn btn-ink" href="https://scheduler.zoom.us/raecocapital/introductory-consultation" target="_blank" rel="noopener">Book a portfolio review <span class="arr">&rarr;</span></a>
+      <a class="btn btn-ink" href="book.html?type=intro" target="_blank" rel="noopener">Book a portfolio review <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="#tool">Check your retirement number first</a>
     </div>
     <p style="margin:22px 0 0;font:400 14px/1.7 var(--sans);color:var(--muted)">Accounts are held at Charles Schwab in your name. I never hold your money. No commissions on investments and no products to buy.</p>
@@ -825,7 +877,7 @@ WEALTH = """
       <div class="card"><h3 style="font-size:22px">When not to hire me</h3><p>On a small balance the $750 minimum is a poor deal. If that is you, buy a flat-fee plan and invest it yourself.</p></div>
     </div>
     <div class="acts" data-rv style="justify-content:center;margin-top:36px">
-      <a class="btn btn-gold" href="https://scheduler.zoom.us/raecocapital/introductory-consultation" target="_blank" rel="noopener">Book a portfolio review <span class="arr">&rarr;</span></a>
+      <a class="btn btn-gold" href="book.html?type=intro" target="_blank" rel="noopener">Book a portfolio review <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="planning.html">See flat-fee planning</a>
     </div>
     <p style="margin:26px auto 0;max-width:74ch;font:400 12px/1.65 var(--sans);color:rgba(244,239,228,.5)" data-rv>Advisory fees are 1% per year of assets under management with a $750 annual minimum, billed quarterly in arrears under a signed advisory agreement. Investing involves risk including possible loss of principal. No advice is provided until that agreement is in place.</p>
@@ -999,7 +1051,7 @@ ADVISOR = """
       <p style="font:400 16px/1.6 var(--sans);color:var(--muted);margin:0 0 24px">Founder, Rae &amp; Co Capital. Series 65 investment adviser. Licensed for life, accident and health insurance in South Carolina. U.S. Marine Corps veteran.</p>
       <p class="lede">I started Rae &amp; Co in 2025 after nine years at State Farm and a graduate degree in psychology. The firm is one person on purpose. The adviser who builds your plan is the one who answers the phone, and nobody hands you off after the first meeting.</p>
       <p class="lede">I work with families, veterans and business owners across the Upstate, by phone and video, and in person in Greenville when that helps.</p>
-      <div class="acts"><a class="btn btn-ink" href="https://scheduler.zoom.us/raecocapital/introductory-consultation" target="_blank" rel="noopener">Book a call <span class="arr">&rarr;</span></a>
+      <div class="acts"><a class="btn btn-ink" href="book.html?type=intro" target="_blank" rel="noopener">Book a call <span class="arr">&rarr;</span></a>
         <a class="btn-line" href="planning.html">See planning fees</a></div>
     </div>
   </div>
@@ -1092,7 +1144,7 @@ CONTACT = """
       </div>
       </div>
       <div class="clines" data-rv>
-        <a href="https://scheduler.zoom.us/raecocapital/introductory-consultation" target="_blank" rel="noopener"><b>Book</b>Pick a time that suits you</a>
+        <a href="book.html?type=intro" target="_blank" rel="noopener"><b>Book</b>Pick a time that suits you</a>
         <span><b>Where</b>Greenville, South Carolina. By phone and video anywhere in the state.</span>
         <span><b>When</b>Weekdays. Texts get the fastest reply, usually the same day.</span>
       </div>
@@ -2301,7 +2353,7 @@ def magnet_thanks(h1, lede, pdf, label, camp):
     <div class="acts" data-rv>
       <a class="btn btn-ink" href="/life-insurance-quote.html">See my rates <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="life-insurance-calculator.html?utm_source=site&amp;utm_medium=magnet&amp;utm_campaign={camp}&amp;utm_content=thankyou_calculator">Run my numbers</a>
-      <a class="btn-line" href="https://scheduler.zoom.us/raecocapital/life-insurance-review?utm_source=site&amp;utm_medium=magnet&amp;utm_campaign={camp}&amp;utm_content=thankyou_schedule" target="_blank" rel="noopener">Schedule a free review</a>
+      <a class="btn-line" href="book.html?type=life&amp;utm_source=site&amp;utm_medium=magnet&amp;utm_campaign={camp}&amp;utm_content=thankyou_schedule" target="_blank" rel="noopener">Schedule a free review</a>
     </div>
   </div>
 </section>
@@ -2341,6 +2393,62 @@ TY_CHECKLIST = magnet_thanks(
   "Ten boxes, five minutes. Check what is done, circle what is not, and you know exactly what to fix next.",
   "assets/Rae-Co-Young-Family-Protection-Checklist.pdf","Download the checklist (PDF)","family-checklist")
 
+
+# 2026-12-08: own booking page (Zoom Scheduler retired). Slots and bookings come from
+# the intake server on the mini (lead-intake/booking.py): busy times from every calendar,
+# a free Zoom link per booking, confirmation + calendar invite by email.
+BOOK = """
+<section class="section" style="padding-bottom:0">
+  <div class="wrap" style="max-width:900px">
+    <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06">Book a time with me.</h1>
+    <p class="lede">Pick the meeting and a time that works. You get the Zoom link and a calendar invite by email right away. Every meeting runs 40 minutes or less.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:28px">
+  <div class="wrap" style="max-width:900px">
+    <div class="bk-types" id="bkTypes">
+      <button type="button" class="bk-type" data-type="intro"><b>Introductory Consultation</b><span>30 min, free. Your goals and whether we are a fit.</span></button>
+      <button type="button" class="bk-type" data-type="life"><b>Life Insurance Review</b><span>30 min, free. The coverage you have and the coverage you need.</span></button>
+      <button type="button" class="bk-type" data-type="protection"><b>Free Protection Review</b><span>30 min. How your family is covered if something happens to you.</span></button>
+      <button type="button" class="bk-type" data-type="quarterly"><b>Quarterly Review</b><span>40 min. For current clients.</span></button>
+    </div>
+    <h2 class="sub" style="margin:34px 0 12px">Pick a day</h2>
+    <div class="bk-days" id="bkDays"><p class="bk-note">Loading open times&hellip;</p></div>
+    <div id="bkTimesWrap" hidden>
+      <h2 class="sub" style="margin:26px 0 12px">Pick a time <span class="bk-tz">(Eastern)</span></h2>
+      <div class="bk-times" id="bkTimes"></div>
+    </div>
+    <form class="lform" id="bkForm" hidden style="margin-top:30px;max-width:620px">
+      <h2 class="sub" id="bkSummary">Your details</h2>
+      <label class="hp2" aria-hidden="true">Website<input name="website_url" autocomplete="off" tabindex="-1"></label>
+      <div class="fgrid">
+        <div class="fld2"><label for="bk_name">Full name</label><input id="bk_name" name="name" autocomplete="name" required></div>
+        <div class="fld2"><label for="bk_email">Email</label><input id="bk_email" type="email" name="email" autocomplete="email" required></div>
+        <div class="fld2"><label for="bk_phone">Phone <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="bk_phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="fld2" style="grid-column:1/-1"><label for="bk_notes">Anything that helps me prepare <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="bk_notes" name="notes" rows="3"></textarea></div>
+      </div>
+      <button class="btn btn-gold" type="submit" id="bkSubmit" style="width:100%;margin-top:18px">Book it <span class="arr">&rarr;</span></button>
+      <p class="bk-err" id="bkErr" hidden></p>
+      <p class="lfine">Booking a meeting does not create an advisory relationship and does not obligate you to buy anything. Your details go only to Rae &amp; Co Capital.</p>
+    </form>
+    <div class="callout" id="bkDone" hidden style="margin-top:30px"></div>
+    <p class="bk-note" style="margin-top:30px">Rather talk now? Call or text <a href="tel:+18643653335">864-365-3335</a>.</p>
+  </div>
+</section>
+<style>
+.bk-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bk-type{all:unset;cursor:pointer;display:block;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+.bk-type b{display:block;font:700 16px/1.3 var(--sans);color:var(--ink);margin-bottom:6px}
+.bk-type span{font:400 13.5px/1.5 var(--sans);color:var(--muted)}
+.bk-type[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:var(--paper)}
+.bk-days,.bk-times{display:flex;flex-wrap:wrap;gap:10px}
+.bk-days button,.bk-times button{all:unset;cursor:pointer;font:600 14px/1 var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:12px 16px}
+.bk-days button[aria-pressed=true],.bk-times button[aria-pressed=true]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.bk-note,.bk-tz{font:400 14px/1.6 var(--sans);color:var(--muted)}
+.bk-err{font:600 14px/1.5 var(--sans);color:#a3302a;margin:12px 0 0}
+</style>
+"""
+
 PAGES = [
  ("start-plan.html","Start Your Plan | Rae &amp; Co Capital","Confirm your details and continue to secure checkout for your flat-fee financial plan.",BRIDGE),
  ("life-insurance-worksheet.html","Free Life Insurance Needs Worksheet | Rae &amp; Co Capital","A one-page worksheet that walks the four questions an adviser would ask, so the coverage number you land on is yours.",WORKSHEET),
@@ -2352,6 +2460,7 @@ PAGES = [
  ("protection.html","Life Insurance, Disability and Long-Term Care Explained | Rae &amp; Co Capital","Term, disability income, whole and universal life, indexed universal life, long-term care and final expense, each explained plainly by a Greenville SC adviser. Quote term from 40+ carriers online.",PROTECTION),
  ("planning.html","Flat-Fee Financial Planning, Greenville SC | Rae &amp; Co Capital","A written financial plan for a flat fee of $750, $2,000 or $3,000 from a Series 65 adviser in Greenville County. Prices and deliverables published. Pay by card and start today.",PLANNING),
  ("advisor.html","About Tyler Krause | Rae &amp; Co Capital, Greenville SC","Tyler Krause is a Marine Corps veteran, Series 65 investment adviser and licensed life insurance agent in Greenville, South Carolina. One adviser, no handoffs. Fees and conflicts published.",ADVISOR),
+ ("book.html","Book a Time | Rae &amp; Co Capital","Book a free introductory consultation or life insurance review with Tyler Krause. Pick a time, get a Zoom link by email. Meetings run 40 minutes or less.",BOOK),
  ("contact.html","Contact Tyler Krause | Rae &amp; Co Capital, Greenville SC","Call or text 864-365-3335, book a time, or send a note. Tyler Krause answers himself, usually the same day. Greenville, South Carolina, by phone and video statewide.",CONTACT),
  ("disclosures.html","Disclosures | Rae &amp; Co Capital","Registration, risk, fees and conflicts, stated plainly.",DISCLOSURES),
  ("form-crs.html","Form CRS Summary | Rae &amp; Co Capital","Relationship summary, services, fees and conflicts.",FORMCRS),
