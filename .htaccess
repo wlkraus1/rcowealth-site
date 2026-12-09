@@ -12,6 +12,7 @@ Redirect 301 /mobile.html https://rcowealth.com/
 
 # Old percent-encoded or trailing variants occasionally seen in logs
 Redirect 301 /index.htm https://rcowealth.com/
+Redirect 301 /sms-terms.html https://rcowealth.com/privacy.html
 
 # One origin. The quote flow and attribution live in sessionStorage, which does
 # not cross www. and the apex, so send www. to the apex before anything runs.

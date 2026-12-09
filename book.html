@@ -66,7 +66,6 @@
       <a href="contact.html">Contact</a>
     </nav>
     <span class="hdreach">
-      <a class="callbtn" href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20" aria-label="Text Rae &amp; Co Capital">Text</a>
       <a class="callbtn" href="tel:+18643653335">864-365-3335</a>
     </span>
   </div>
@@ -107,7 +106,7 @@
       <p class="lfine">Booking a meeting does not create an advisory relationship and does not obligate you to buy anything. Your details go only to Rae &amp; Co Capital.</p>
     </form>
     <div class="callout" id="bkDone" hidden style="margin-top:30px"></div>
-    <p class="bk-note" style="margin-top:30px">Rather talk now? Call or text <a href="tel:+18643653335">864-365-3335</a>.</p>
+    <p class="bk-note" style="margin-top:30px">Rather talk now? Call <a href="tel:+18643653335">864-365-3335</a>.</p>
   </div>
 </section>
 <style>
@@ -162,7 +161,6 @@
         <a href="form-crs.html">Form CRS</a>
         <a href="/form-crs.pdf" target="_blank" rel="noopener">Form CRS (PDF)</a>
         <a href="privacy.html">Privacy</a>
-        <a href="sms-terms.html">Text terms</a>
         <a href="client-login.html">Client login</a>
       </nav>
     </div>
@@ -171,7 +169,7 @@
 </footer>
 <nav class="stick" aria-label="Quick actions">
   <a href="tel:+18643653335">Call</a>
-  <a href="sms:+18643653335?&amp;body=Hi%20Tyler%2C%20I%20have%20a%20question%20about%20">Text</a>
+  <a href="/book.html?type=intro">Book</a>
   <a class="go" href="/life-insurance-quote.html">See my rates</a>
 </nav>
 <script src="rco.js?v=6653bc4837"></script>
@@ -186,7 +184,7 @@
       done = document.getElementById('bkDone'), summary = document.getElementById('bkSummary'),
       submit = document.getElementById('bkSubmit');
   var state = { type: null, start: null, label: '', title: '' };
-  var fallback = 'Online booking is not answering right now. Call or text <a href="tel:+18643653335">864-365-3335</a> and I will set it up.';
+  var fallback = 'Online booking is not answering right now. Call <a href="tel:+18643653335">864-365-3335</a> and I will set it up.';
   function press(list, el) { Array.prototype.forEach.call(list, function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); }); }
   function btn(text, onClick) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', function () { onClick(b); }); return b; }
   function load(type) {
@@ -196,7 +194,7 @@
     fetch(API + '/slots?type=' + encodeURIComponent(type)).then(function (r) { return r.json(); }).then(function (d) {
       state.title = d.title || '';
       daysEl.innerHTML = '';
-      if (!d.days || !d.days.length) { daysEl.innerHTML = '<p class="bk-note">' + (d.unavailable ? fallback : 'No open times in the next three weeks. Call or text <a href="tel:+18643653335">864-365-3335</a> and we will find one.') + '</p>'; return; }
+      if (!d.days || !d.days.length) { daysEl.innerHTML = '<p class="bk-note">' + (d.unavailable ? fallback : 'No open times in the next three weeks. Call <a href="tel:+18643653335">864-365-3335</a> and we will find one.') + '</p>'; return; }
       d.days.forEach(function (day) {
         daysEl.appendChild(btn(day.label, function (b) {
           press(daysEl.querySelectorAll('button'), b); timesEl.innerHTML = ''; timesWrap.hidden = false; form.hidden = true;
