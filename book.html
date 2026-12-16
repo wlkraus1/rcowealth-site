@@ -118,6 +118,8 @@
 .bk-days,.bk-times{display:flex;flex-wrap:wrap;gap:10px}
 .bk-days button,.bk-times button{all:unset;cursor:pointer;font:600 14px/1 var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:12px 16px}
 .bk-days button[aria-pressed=true],.bk-times button[aria-pressed=true]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.bk-days button.bk-full{cursor:default;color:var(--muted);background:transparent;border-style:dashed;opacity:.75}
+.bk-days button.bk-full small{font:500 11px/1 var(--sans);margin-left:6px}
 .bk-note,.bk-tz{font:400 14px/1.6 var(--sans);color:var(--muted)}
 .bk-err{font:600 14px/1.5 var(--sans);color:#a3302a;margin:12px 0 0}
 </style>
@@ -191,13 +193,18 @@
     state.type = type; state.start = null; form.hidden = true; timesWrap.hidden = true; done.hidden = true;
     press(types, document.querySelector('.bk-type[data-type="' + type + '"]'));
     daysEl.innerHTML = '<p class="bk-note">Loading open times&hellip;</p>';
-    fetch(API + '/slots?type=' + encodeURIComponent(type)).then(function (r) { return r.json(); }).then(function (d) {
+    fetch(API + '/slots?all=1&type=' + encodeURIComponent(type)).then(function (r) { return r.json(); }).then(function (d) {
       state.title = d.title || '';
       daysEl.innerHTML = '';
-      if (!d.days || !d.days.length) { daysEl.innerHTML = '<p class="bk-note">' + (d.unavailable ? fallback : 'No open times in the next three weeks. Call <a href="tel:+18643653335">864-365-3335</a> and we will find one.') + '</p>'; return; }
+      if (!d.days || !d.days.some(function (x) { return x.slots && x.slots.length; })) { daysEl.innerHTML = '<p class="bk-note">' + (d.unavailable ? fallback : 'No open times in the next three weeks. Call <a href="tel:+18643653335">864-365-3335</a> and we will find one.') + '</p>'; return; }
       d.days.forEach(function (day) {
+        if (!day.slots || !day.slots.length) {
+          var full = document.createElement('button'); full.type = 'button'; full.disabled = true; full.className = 'bk-full';
+          full.innerHTML = day.label + ' <small>Booked</small>'; full.setAttribute('aria-label', day.label + ', no times available');
+          daysEl.appendChild(full); return;
+        }
         daysEl.appendChild(btn(day.label, function (b) {
-          press(daysEl.querySelectorAll('button'), b); timesEl.innerHTML = ''; timesWrap.hidden = false; form.hidden = true;
+          press(daysEl.querySelectorAll('button:not(.bk-full)'), b); timesEl.innerHTML = ''; timesWrap.hidden = false; form.hidden = true;
           day.slots.forEach(function (s) {
             timesEl.appendChild(btn(s.label, function (tb) {
               press(timesEl.querySelectorAll('button'), tb); state.start = s.start; state.label = day.label + ' at ' + s.label;
