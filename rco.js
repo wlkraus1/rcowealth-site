@@ -32,9 +32,24 @@
     var onScroll=function(){hd.classList.toggle('scrolled',scrollY>12);};
     onScroll(); addEventListener('scroll',onScroll,{passive:true});
     var btn=hd.querySelector('.menu'), nav=hd.querySelector('nav');
-    if(btn&&nav){btn.addEventListener('click',function(){
-      var open=nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded',String(open));});}
+    if(btn&&nav){
+      var setMenu=function(open){
+        nav.classList.toggle('open',open);
+        btn.setAttribute('aria-expanded',String(open));
+        document.body.classList.toggle('menu-open',open);};
+      btn.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
+      nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+      addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);btn.focus();}});
+      addEventListener('resize',function(){if(innerWidth>900)setMenu(false);});}
+  }
+
+  /* Phone action bar: hidden while the hero's own buttons are on screen, so the
+     first screen never shows the same actions twice. Pages without a hero keep
+     the bar visible from the start. No JS = bar always visible. */
+  var stick=document.querySelector('.stick'), heroActs=document.querySelector('.hero .acts');
+  if(stick&&heroActs){
+    var sCheck=function(){stick.classList.toggle('away',heroActs.getBoundingClientRect().bottom>0);};
+    sCheck(); addEventListener('scroll',sCheck,{passive:true});
   }
 
   /* Reveals. IntersectionObserver PLUS a plain rect check: IO callbacks

@@ -29,7 +29,7 @@ TOWN_LINKS = [("Greenville","life-insurance-greenville-sc.html"),("Mauldin","lif
               ("Simpsonville","life-insurance-simpsonville-sc.html"),("Greer","life-insurance-greer-sc.html"),
               ("Taylors","life-insurance-taylors-sc.html"),("Easley","life-insurance-easley-sc.html"),
               ("Spartanburg","life-insurance-spartanburg-sc.html")]
-TOWN_FOOTER = " &middot; ".join(f'<a href="{s}">{t}</a>' for t, s in TOWN_LINKS[1:]) + ' &middot; <a href="financial-advisor-mauldin-sc.html">Mauldin planning</a>'
+TOWN_FOOTER = " ".join(f'<a href="{s}">{t}</a>' for t, s in TOWN_LINKS[1:]) + ' <a href="financial-advisor-mauldin-sc.html">Mauldin planning</a>'
 
 FEATURED = [
  ("Prudential","prudential",""),   ("Lincoln Financial","lincoln-financial",""),
@@ -357,6 +357,16 @@ PAGE_SCRIPTS = {
 """,
 }
 
+NO_FTCTA = {"book.html","contact.html","thank-you.html","thank-you-worksheet.html","thank-you-checklist.html","start-plan.html"}
+FTCTA = """    <div class="ftcta">
+      <h2>Prefer to talk it through first?</h2>
+      <div class="acts">
+        <a class="btn btn-gold" href="/book.html?type=intro">Book a free 30-minute call <span class="arr">&rarr;</span></a>
+        <a class="btn btn-ghostd" href="tel:+18643653335">Call 864-365-3335</a>
+      </div>
+    </div>
+"""
+
 def shell(slug, title, desc, body, canvas=False, extra_ld=""):
     nav = "\n".join(
         f'      <a href="{h}"{" aria-current=\"page\"" if h==slug else ""}>{t}</a>'
@@ -391,7 +401,9 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
 {index_meta}
 <meta name="google-site-verification" content="VYQlcefljOic4ThdXdbPbbdZ1O5wRNZ5QuVxPpeNEB4">
 {'<meta name="robots" content="noindex">' if slug in NOINDEX else ''}
-<meta name="theme-color" content="#06111f">
+<meta name="theme-color" content="#fdfbf8">
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){{if(d.visibilityState==="visible"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{var h=d.documentElement;h.classList.add("anim");setTimeout(function(){{h.classList.remove("anim")}},2600)}}}})(document)</script>
 <link rel="icon" href="/favicon.ico?v=goldleaf-20260521-1647">
 <link rel="stylesheet" href="rco.css?v={asset_v('rco.css')}">
 <noscript><style>[data-rv],.stagger>*{{opacity:1!important;transform:none!important}}</style></noscript>{ld}
@@ -400,13 +412,20 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd">
   <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="Rae &amp; Co Capital home"><img src="/assets/rae-co-logo-header.png" alt="Rae &amp; Co Capital Wealth Management"></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="index.html" aria-label="Rae &amp; Co Capital home"><img src="/assets/rae-co-logo-header.png" alt="Rae &amp; Co Capital Wealth Management" width="168" height="56"></a>
     <nav id="nav" aria-label="Main">
 {nav}
+      <div class="navcta">
+        <a class="p" href="/book.html?type=intro">Book a free 30-minute call</a>
+        <a class="s" href="tel:+18643653335">Call 864-365-3335</a>
+        <small>Calls are returned the same business day.</small>
+      </div>
     </nav>
     <span class="hdreach">
-      <a class="callbtn" href="tel:+18643653335">864-365-3335</a>
+      <a class="callbtn" href="tel:+18643653335"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="num-t">864-365-3335</span><span class="sr"> Call</span></a>
+      <a class="bookbtn" href="/book.html?type=intro">Book a call</a>
+      <a class="mcall" href="tel:+18643653335" aria-label="Call 864-365-3335"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
     </span>
   </div>
 </header>
@@ -415,6 +434,7 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
 </main>
 <footer class="ft">
   <div class="wrap">
+    {'' if slug in NO_FTCTA else FTCTA}
     <div class="cols">
       <div>
         <img src="/assets/rae-co-logo-light.png" alt="Rae &amp; Co Capital">
@@ -692,32 +712,82 @@ def page_ld(slug):
 
 # ---------------------------------------------------------------- HOME
 HOME = """
-<section class="section" style="padding-top:clamp(40px,5vw,72px)">
-  <div class="wrap split a top">
+<section class="hero">
+  <div class="wrap grid-h">
     <div>
-      <h1 style="font-size:clamp(38px,4.6vw,64px);line-height:1.04">Life insurance and financial planning for families in the Upstate.</h1>
-      <p class="lede">I am Tyler Krause, a Marine Corps veteran and Series 65 investment adviser in Greenville County. I help families, veterans and business owners get the right amount of life insurance at a fair price, keep their investments at Schwab in their own name, and plan retirement with their real numbers.</p>
-      <p class="lede">You can price coverage on this site yourself in about ten minutes. Or call me at <a href="tel:+18643653335" style="color:var(--ink);font-weight:700;text-decoration:none;box-shadow:inset 0 -2px 0 var(--gold)">864-365-3335</a>.</p>
-      <div class="acts">
+      <h1 class="in" style="--d:0">Life insurance and financial planning for South Carolina families</h1>
+      <p class="lede in" style="--d:1">I'm Tyler Krause, a Marine Corps veteran and investment adviser based in the Upstate and serving clients across South Carolina. I help families put the right amount of life insurance in place at a fair price, manage their investments, and build a plan around their actual numbers.</p>
+      <div class="acts in" style="--d:2">
         <a class="btn btn-gold" href="/life-insurance-quote.html">See my rates <span class="arr">&rarr;</span></a>
-        <a class="btn-line" href="planning.html">Planning fees</a>
+        <a class="btn btn-ghost" href="/book.html?type=intro">Book a free 30-minute call</a>
       </div>
-      {REVIEWS}
-      <p style="margin:22px 0 0;font:400 14px/1.7 var(--sans);color:var(--muted)">Accounts are held at Charles Schwab in your name. Life insurance is placed through more than 40 carriers. Every fee is published on this site.</p>
+      <p class="sub-acts in" style="--d:3">Compare quotes yourself in about ten minutes, no phone call needed. Prefer to talk? Call <a href="tel:+18643653335">864-365-3335</a>.</p>
+      <div class="in" style="--d:4">{REVIEWS}</div>
     </div>
-    <figure style="margin:0;max-width:440px;justify-self:end;width:100%">
-      <img src="/assets/tyler-krause.jpg" alt="Tyler Krause" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:12px">
-      <figcaption style="margin-top:12px;font:400 13.5px/1.6 var(--sans);color:var(--muted)"><b style="color:var(--ink)">Tyler Krause</b>, founder. Series 65. Licensed for life, accident and health insurance in South Carolina. U.S. Marine Corps, 2008 to 2012.</figcaption>
+    <figure class="photo" style="margin:0">
+      <div class="frame"><img src="/assets/tyler-krause.jpg" alt="Tyler Krause, founder of Rae &amp; Co Capital" width="960" height="1200" fetchpriority="high"></div>
     </figure>
   </div>
 </section>
 
+<section class="proof" aria-label="How the firm works">
+  <ul class="wrap">
+    <li><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></i><div><b>Held at Charles Schwab</b><span>Your accounts, in your name</span></div></li>
+    <li><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></i><div><b>40+ life insurance carriers</b><span>One application, real quotes</span></div></li>
+    <li><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></i><div><b>Every fee published</b><span>Written plans from a flat $750</span></div></li>
+    <li><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><b>You work with me directly</b><span>Calls returned the same business day</span></div></li>
+  </ul>
+</section>
+
+<section class="section" id="paths">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Three ways to work with me</h2>
+      <p>Every price is published. Choose one, or book a call and I'll help you decide which fits.</p>
+    </div>
+    <div class="ways">
+      <a class="way" href="protection.html">
+        <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i>
+        <h3>Life insurance</h3>
+        <p class="price">No cost to quote</p>
+        <p class="per">Paid by carrier commission</p>
+        <p class="desc">Compare quotes from more than 40 carriers, then apply and sign online. I review your application before it goes to the carrier.</p>
+        <span class="go">Life insurance <i>&rarr;</i></span>
+      </a>
+      <a class="way" href="planning.html">
+        <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></i>
+        <h3>A written financial plan</h3>
+        <p class="price">$750 to $3,000</p>
+        <p class="per">One flat fee, paid once</p>
+        <p class="desc">The fee depends on how much the plan covers. There is no ongoing commitment and nothing to buy.</p>
+        <span class="go">Planning fees <i>&rarr;</i></span>
+      </a>
+      <a class="way" href="wealth.html">
+        <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg></i>
+        <h3>Investment management</h3>
+        <p class="price">1% a year</p>
+        <p class="per">$750 annual minimum</p>
+        <p class="desc">Ongoing portfolio management with financial planning included at no extra charge.</p>
+        <span class="go">Investment management <i>&rarr;</i></span>
+      </a>
+    </div>
+    <div class="paid">
+      <h3>How I'm paid</h3>
+      <ul>
+        <li><b>Financial plans</b>A flat fee, paid once and agreed in writing before work begins.</li>
+        <li><b>Investment management</b>1% a year on assets I manage. Planning is included, so you never pay for both.</li>
+        <li><b>Life insurance</b>A commission paid by the insurance company. Permanent policies pay more than term, a conflict of interest disclosed in <a href="form-crs.html">Form CRS</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="section cream">
-  <div class="wrap split a top">
+  <div class="wrap calcwrap">
     <div>
-      <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08">How much life insurance would your family need?</h2>
-      <p class="lede">Pick what you would want covered and set your income. The number is five years of income plus what you picked. It is a starting point for a conversation, not advice, and it asks for no name or email.</p>
-      <p class="lede" style="font-size:15.5px">Most people I meet are covered through work for one or two years of salary. That is usually the gap.</p>
+      <h2>How much life insurance would your family need?</h2>
+      <p class="lede">Choose what you'd want covered and set your income. The estimate is five years of income plus what you selected. No name or email required.</p>
+      <div class="note"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></i><p>Most people I meet have coverage through work worth one or two years of salary. That's usually where the gap is.</p></div>
     </div>
     <div class="tool">
       <h3 style="margin-bottom:18px">What would need to be covered?</h3>
@@ -731,70 +801,86 @@ HOME = """
         <input type="range" id="inc" min="20000" max="400000" step="5000" value="70000" aria-label="Your annual income">
       </div>
       <div class="readout">
-        <div><small>Rough coverage need</small><span class="num" id="need">$365,000</span></div>
+        <div><small>Rough coverage need</small><span class="num" id="need" aria-live="polite">$365,000</span></div>
         <a id="full" href="life-insurance-calculator.html">Work out the full number &rarr;</a>
       </div>
-      <p class="fine">Five years of income, plus what you selected. A starting point, not advice.</p>
+      <p class="fine">Five years of income, plus what you selected. A starting point for a conversation, not advice.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="paths">
-  <div class="wrap">
-    <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08;max-width:22ch">Three ways to work with me, each with its price listed.</h2>
-    <div class="grid g3" style="margin-top:34px">
-      <a class="card" style="text-decoration:none;display:flex;flex-direction:column" href="protection.html">
-        <h3>Life insurance</h3>
-        <p>Compare real quotes from more than 40 carriers, apply online and e-sign. I review the application before it goes to the carrier. I am paid by commission on what is placed, and that is disclosed.</p>
-        <span class="btn-line" style="margin-top:auto;padding-top:18px">Life insurance &rarr;</span>
-      </a>
-      <a class="card" style="text-decoration:none;display:flex;flex-direction:column" href="wealth.html">
-        <h3>Investment management</h3>
-        <p>Accounts at Charles Schwab in your name. 1% per year of the assets I manage, with a $750 annual minimum. Financial planning is included, not billed separately.</p>
-        <span class="btn-line" style="margin-top:auto;padding-top:18px">Investment management &rarr;</span>
-      </a>
-      <a class="card" style="text-decoration:none;display:flex;flex-direction:column" href="planning.html">
-        <h3>A written financial plan</h3>
-        <p>A flat fee of $750, $2,000 or $3,000 depending on how much ground it covers. Paid once by card. No ongoing commitment and no product to buy.</p>
-        <span class="btn-line" style="margin-top:auto;padding-top:18px">Planning fees &rarr;</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section cream">
-  <div class="wrap">
-    <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08;max-width:24ch">Investments and retirement income.</h2>
-    <p class="lede" style="max-width:66ch">Rae &amp; Co Capital is a registered investment adviser that also places insurance. On the investment side, the portfolio is built around what the money is for, and most of the work is the retirement income side: which account to draw from first, when to take Social Security, and how much cash to hold so a bad year does not force a sale.</p>
-    <div class="grid g3" style="margin-top:34px">
-      <div class="card"><h3>Held at Schwab, in your name</h3>
-        <p>I never hold your money. You can log in and see it any time. Rebalancing happens when there is a reason, not on a calendar.</p></div>
-      <div class="card"><h3>Turning savings into a paycheck</h3>
-        <p>Withdrawal order, Social Security timing, cash reserves, and survivor income if one of you goes first.</p></div>
-      <div class="card"><h3>When not to hire me</h3>
-        <p>On a small balance the $750 minimum is a poor deal. If that is you, buy a flat-fee plan and invest it yourself. I will tell you so before you ask.</p></div>
-    </div>
-    <div class="acts" style="margin-top:30px">
-      <a class="btn btn-ink" href="wealth.html">How management works <span class="arr">&rarr;</span></a>
-      <a class="btn-line" href="wealth.html#tool">Check your retirement number</a>
-    </div>
-  </div>
-</section>
-
-{HOMEFORM}
 <section class="section">
-  <div class="wrap" style="max-width:860px">
-    <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08">About me.</h2>
-    <p class="lede" style="max-width:66ch">There is one adviser here, and it is me. I served in the Marine Corps infantry from 2008 to 2012, with deployments to Iraq and Afghanistan. I spent nine years at State Farm before going back to school and starting Rae &amp; Co in 2025. I hold the Series 65 and South Carolina life, accident and health insurance licenses, and I am based in Greenville County.</p>
-    <ul class="ticks" style="margin:18px 0 26px;max-width:66ch">
-      <li>You call me. I answer or call back the same business day.</li>
-      <li>Fees and commissions are printed on this site and in Form CRS.</li>
-      <li>If you do not need what I sell, I will say so.</li>
-    </ul>
-    <div class="acts"><a class="btn btn-ink" href="advisor.html">More about me <span class="arr">&rarr;</span></a><a class="btn-line" href="form-crs.html">Read Form CRS</a></div>
+  <div class="wrap money">
+    <div>
+      <h2>Why psychology is part of the plan</h2>
+      <p class="lede">I went back for a master's in psychology because I kept watching capable people know the right answer and not act on it. A plan only works if you follow it, so I build around how you actually make decisions, not an ideal version of you.</p>
+      <div class="acts" style="margin-top:6px"><a class="btn-line" href="advisor.html">More about my approach <span class="arr">&rarr;</span></a></div>
+    </div>
+    <div class="mlist">
+      <div class="mrow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></i><div><h3>A plan you'll actually follow</h3><p>Steps sized to your real habits, schedule and comfort with risk, so the plan holds up after the meeting ends.</p></div></div>
+      <div class="mrow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h5v-5h5V9h6"/><path d="M17 6l3 3-3 3"/></svg></i><div><h3>One clear next step at a time</h3><p>Too many choices stall good intentions. You get a short, ordered list of what to do first and what can wait.</p></div></div>
+      <div class="mrow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><div><h3>Decisions made before the hard moments</h3><p>We agree ahead of time what you'll do when markets drop or life changes, so fear or pressure isn't making the call.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="shead">
+      <h2>How it works</h2>
+      <p>There's no obligation at any step. You can stop whenever you have the answer you came for.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>See your numbers</h3><p>Use the calculator above, or compare life insurance quotes on your own. You can see rates without a phone call.</p></div>
+      <div class="step"><span class="n">2</span><h3>Talk it through</h3><p>Book a free 30-minute call. We'll go over your goals, what you already have, and whether I'm the right fit.</p></div>
+      <div class="step"><span class="n">3</span><h3>Decide what's right for you</h3><p>Apply for coverage, start a flat-fee plan, or simply take what you learned. If you don't need what I offer, I'll tell you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap money">
+    <div>
+      <h2>Investments and retirement income</h2>
+      <p class="lede">Your portfolio is built around what the money is for. Much of the work is on the income side: which account to draw from first, when to claim Social Security, and how much cash to keep so a bad year doesn't force a sale.</p>
+      <div class="feecard"><span class="big">1%</span><p><b>A year on the assets I manage,</b> with a $750 annual minimum. Financial planning is included.</p></div>
+      <div class="acts" style="margin-top:26px">
+        <a class="btn btn-ink" href="wealth.html">How management works <span class="arr">&rarr;</span></a>
+        <a class="btn-line" href="wealth.html#tool">Check your retirement number</a>
+      </div>
+    </div>
+    <div class="mlist">
+      <div class="mrow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></i><div><h3>Held at Schwab, in your name</h3><p>I never hold your money, and you can see your accounts any time. Rebalancing happens when there's a reason, not on a schedule.</p></div></div>
+      <div class="mrow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/></svg></i><div><h3>Turning savings into a paycheck</h3><p>Withdrawal order, Social Security timing, cash reserves, and income for the surviving spouse.</p></div></div>
+      <div class="mrow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg></i><div><h3>When not to hire me</h3><p>On a smaller balance, the $750 minimum isn't a good value. A flat-fee plan you carry out yourself is the better choice, and I'll tell you that up front.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap meet">
+    <div>
+      <h2>Who you'll work with</h2>
+      <p class="lede">The person who builds your plan is the same person who answers your call. You won't be handed off to a service team after the first meeting.</p>
+      <ul class="ticks" style="margin:0 0 30px">
+        <li>Calls are returned the same business day.</li>
+        <li>Every fee and commission is published here and in Form CRS.</li>
+        <li>Meetings by phone or video, wherever you are in South Carolina.</li>
+      </ul>
+      <div class="acts"><a class="btn btn-ink" href="advisor.html">More about me <span class="arr">&rarr;</span></a><a class="btn-line" href="form-crs.html">Read Form CRS</a></div>
+    </div>
+    <div class="creds">
+      <p class="cname"><b>Tyler Krause</b><span>Founder, Rae &amp; Co Capital</span></p>
+      <div class="crow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 2 3.1-.2.7 3 2.6 1.8-1.2 2.9 1.2 2.9-2.6 1.8-.7 3-3.1-.2L12 21l-2.4-2-3.1.2-.7-3-2.6-1.8L4.4 12 3.2 9.1l2.6-1.8.7-3 3.1.2z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Series 65 investment adviser</b><span>Rae &amp; Co Capital, a South Carolina registered investment adviser</span></div></div>
+      <div class="crow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Licensed for life, accident and health</b><span>South Carolina</span></div></div>
+      <div class="crow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></i><div><b>More than 10 years in insurance and financial services</b><span>Including State Farm, before founding Rae &amp; Co</span></div></div>
+      <div class="crow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M8.5 10.5L6 3h4l2 4 2-4h4l-2.5 7.5"/></svg></i><div><b>U.S. Marine Corps veteran</b><span>Infantry, deployed to Iraq and Afghanistan</span></div></div>
+      <div class="crow"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></svg></i><div><b>M.S. in Psychology</b><span>Arizona State University</span></div></div>
+    </div>
   </div>
 </section>
 {CARRIERWALL}
+{HOMEFORM}
 """
 
 # ---------------------------------------------------------------- WEALTH
@@ -964,12 +1050,12 @@ PROTECTION = PROTECTION.replace(" data-rv", "").replace(" data-magnetic", "")
 # Same wall closes the home page, with its own utm_content so the two entry
 # points stay separable in reporting.
 HOME = HOME.replace("{HOMEFORM}", form_section(
-  "", "Not sure which one fits? Write to me.",
-  "Tell me what is going on in a sentence or two. I read every one and reply myself, "
+  "", "Not sure where to start? Send me a note.",
+  "A sentence or two is plenty. I read every message and reply personally, "
   "usually the same day.",
   lead_form("website-general-consultation","index.html","consultation-request",
-            "Send a note","Replies come from me, usually the same day.",
-            "Not sure","Focused intro call", cta="Send it"), cream=True))
+            "Send a note","Tell me a little about what you need.",
+            "Not sure","Focused intro call", cta="Send message"), cream=True))
 HOME = HOME.replace("{CARRIERWALL}", CARRIERWALL).replace("{REVIEWS}", reviews_strip())
 # Home page de-AI pass (2026-10-29, Tyler: "screams AI made this"): no scroll
 # fades, no kickers, no gold-italic headline word, no particle canvas, no
@@ -1052,8 +1138,8 @@ ADVISOR = """
     <div>
       <h1 style="font-size:clamp(40px,5vw,68px);line-height:1.04">Tyler Krause</h1>
       <p style="font:400 16px/1.6 var(--sans);color:var(--muted);margin:0 0 24px">Founder, Rae &amp; Co Capital. Series 65 investment adviser. Licensed for life, accident and health insurance in South Carolina. U.S. Marine Corps veteran.</p>
-      <p class="lede">I started Rae &amp; Co in 2025 after nine years at State Farm and a graduate degree in psychology. The firm is one person on purpose. The adviser who builds your plan is the one who answers the phone, and nobody hands you off after the first meeting.</p>
-      <p class="lede">I work with families, veterans and business owners across the Upstate, by phone and video, and in person in Greenville when that helps.</p>
+      <p class="lede">I started Rae &amp; Co in 2025 after a career at State Farm and a master's degree in psychology. I keep the firm small on purpose. The person who builds your plan is the same person who answers your call, and you won't be handed off after the first meeting.</p>
+      <p class="lede">I work with families, veterans and business owners across South Carolina, by phone and video, on a schedule that fits around work and kids.</p>
       <div class="acts"><a class="btn btn-ink" href="book.html?type=intro" target="_blank" rel="noopener">Book a call <span class="arr">&rarr;</span></a>
         <a class="btn-line" href="planning.html">See planning fees</a></div>
     </div>
@@ -1874,7 +1960,7 @@ GEO += [
     paras=[
      "Mauldin is a commuter town. Most of the household income here is earned somewhere else: Prisma Health and the downtown offices up Laurens Road, the BMW plant and its suppliers out I-385 and I-85, Michelin, GE, the school district. That matters for insurance because almost all of it comes with group life, and group life is sized by the employer, not by your mortgage. One or two times salary is the normal number. It ends the day you leave, and people on this side of the county change jobs often.",
      "The second thing is the houses. Mauldin was an affordable in-between for a long time, and the subdivisions off Butler Road, Bethel Road and Fork Shoals filled with families who bought in the last ten years. Prices followed Greenville County up. A household that bought here in 2021 or later often carries a loan that is larger than every group policy in the house combined. Clearing that loan is the first line of the arithmetic, before anyone talks about replacing income.",
-     "I am ten minutes from most of Mauldin. Meetings still happen by phone or Zoom, because that is faster for everyone and because the quote tool does the part that used to need a kitchen-table visit. If you want to sit down in person, say so and we will find a place.",
+     "I am ten minutes from most of Mauldin. Meetings still happen by phone or Zoom, because that is faster for everyone and because the quote tool does the part that used to need a kitchen-table visit.",
     ],
     cards=[("Through work","One to two times salary","Check the real number on your benefits summary. Supplemental group coverage is often priced per year of age and gets expensive in your forties."),
            ("The house","The mortgage first","For most Mauldin families the loan balance is the single largest obligation. Size it in the calculator before the income piece."),
@@ -1888,7 +1974,7 @@ GEO += [
   [("How much does term life insurance cost in Mauldin, SC?",
     "The same as anywhere else in South Carolina. Carriers price on age, health, tobacco use, the amount and the term length, not the town. In August 2026 a healthy 35-year-old non-smoker running a $500,000, 20-year term quote through our tool saw starting rates around $25 a month. Your number will differ, and a quote is an estimate rather than an offer. <a href=\"life-insurance-quote.html\">Run your own</a> and you will see the real range in about two minutes."),
    ("Do you have an office in Mauldin?",
-    "No office, but I live in Mauldin and the firm is based here. Meetings are by phone or Zoom, which is faster for working parents than a drive and a waiting room. If you would rather meet in person, ask and we will set it up."),
+    "No office, but I live in Mauldin and the firm is based here. Meetings are by phone or Zoom, which is faster for working parents than a drive and a waiting room."),
    ("Is the life insurance through my employer enough?",
     "Usually not on its own. Group plans at the big Upstate employers pay one or two times salary, sometimes capped, and the coverage ends when the job does. Compare that number to your mortgage plus the years of income your family would need. The <a href=\"life-insurance-calculator.html\">calculator</a> does the arithmetic without asking for your name."),
    ("Do I need a medical exam?",
@@ -1923,7 +2009,7 @@ GEO += [
    ("Should we open a 529 or buy life insurance first?",
     "Protection first, then the 529. A 529 with five years of contributions does nothing for a family that loses an income tomorrow. Term coverage sized to the mortgage and the income gap is the floor; the 529 goes on top of it. Both can be done the same month. That is general education, not individual advice."),
    ("Do you come to Simpsonville?",
-    "The firm is in Mauldin, ten minutes up Fairview Road. Meetings are by phone or Zoom because that is what works around nap time and shift schedules, and the quote tool does the part that used to need a visit. In person is available if you ask."),
+    "The firm is in Mauldin, ten minutes up Fairview Road. Meetings are by phone or Zoom because that is what works around nap time and shift schedules, and the quote tool does the part that used to need a visit."),
   ],
   "Example: we closed on a new build in Five Forks in March, baby due in January, and my wife has no coverage at all.",
   "life-insurance-simpsonville-sc"),
@@ -1985,7 +2071,7 @@ GEO += [
    ("How long a term should I buy?",
     "Long enough to outlast the obligation. If the mortgage has 24 years left and the youngest child is three, a 20-year term covers most of it and a 30-year term covers all of it. The price difference between the two is usually smaller than people expect, and you can see both in the quote tool."),
    ("Do you serve Taylors, or just Greenville?",
-    "All of Greenville County and the state. The firm is in Mauldin and works by phone and Zoom, so Taylors, the Eastside and Wade Hampton are the same distance as everywhere else. In person is available on request."),
+    "All of Greenville County and the state. The firm is in Mauldin and works by phone and Zoom, so Taylors, the Eastside and Wade Hampton are the same distance as everywhere else."),
   ],
   "Example: I have a $50,000 whole-life policy from 1996 and 2x salary through work, and we refinanced the house on Brushy Creek last year.",
   "life-insurance-taylors-sc"),
@@ -2030,7 +2116,7 @@ GEO += [
     paras=[
      "The firm is in Greenville County and licensed statewide, and Spartanburg is the second-largest piece of the work. The reasons are the same as across the county line: BMW and the suppliers, Spartanburg Regional Healthcare, Milliken, Denny's, Wofford, Converse and USC Upstate, and the warehouses and distribution centers strung along I-85. Those employers offer group life. It is sized at one or two times base salary, it ends at separation, and it was never built around a particular family's mortgage.",
      "The growth is north and east. Boiling Springs, the Highway 9 corridor and the subdivisions off 221 have added thousands of new houses in a few years, most of them bought by families in their twenties and thirties with thirty-year loans. Downtown, Drayton Mills and the Northside have brought younger professionals back into the city. Both groups have the same shape of problem: the biggest obligation they own is the house, and the only coverage they have is the group certificate.",
-     "Everything on this site works the same from Spartanburg. The calculator sizes the number, the quote tool prices it across more than 40 carriers, and the application and e-signature happen in one sitting. Meetings are by phone or Zoom. I drive over for in-person meetings when it makes sense, and I will say so if it does not.",
+     "Everything on this site works the same from Spartanburg. The calculator sizes the number, the quote tool prices it across more than 40 carriers, and the application and e-signature happen in one sitting. Meetings are by phone or Zoom.",
     ],
     cards=[("Group life","One to two times base salary","Spartanburg Regional, BMW, Milliken and the colleges all offer it. Read the certificate for the real multiple and the cap."),
            ("Boiling Springs","New loans, new families","Thirty years at a high balance makes the payoff line the one that matters. Size the term to outlast it."),
@@ -2041,7 +2127,7 @@ GEO += [
     ]),
   ],
   [("Do you work with families in Spartanburg, or only Greenville?",
-    "Both, and the rest of the state. Rae &amp; Co Capital is licensed in South Carolina for life, accident and health insurance and works by phone and Zoom, so Spartanburg, Boiling Springs, Duncan and Inman are served exactly like Greenville. In-person meetings are available when they make sense."),
+    "Both, and the rest of the state. Rae &amp; Co Capital is licensed in South Carolina for life, accident and health insurance and works by phone and Zoom, so Spartanburg, Boiling Springs, Duncan and Inman are served exactly like Greenville."),
    ("Is the group life insurance at Spartanburg Regional or BMW enough?",
     "Usually not on its own. Group plans pay a multiple of base salary, often capped, and the coverage ends at separation or converts at a higher price. Compare the group number to the mortgage plus the years of income your family would need. The <a href=\"life-insurance-calculator.html\">calculator</a> shows the gap in a minute."),
    ("We bought a new house in Boiling Springs. How much term and for how long?",
@@ -2062,8 +2148,8 @@ FAQS["financial-advisor-mauldin-sc.html"] = [
   "Cash flow, the debt-versus-invest question, a retirement savings roadmap, an insurance gap check, and a one-page action list in priority order, delivered in writing within six months of starting, usually much sooner. The full deliverables for all three plans are on the <a href=\"planning.html\">planning page</a>, and you can buy one tonight by card."),
  ("How are you paid?",
   "Flat-fee planning is $750, $2,000 or $3,000, agreed in writing before any work starts. Investment management is 1% a year of the assets I manage, planning included, with a $750 annual minimum. Life insurance placed through the firm pays a carrier commission, which is disclosed. There is no hourly rate and no retainer. It is all in the <a href=\"form-crs.html\">Form CRS</a>."),
- ("Do you meet in person in Mauldin?",
-  "I live in Mauldin, so yes when it helps. Most meetings are by Zoom or phone because that is what works around two jobs and a toddler, and everything you decide is written down so you can explain it to your spouse without me in the room."),
+ ("Do we need to meet in person?",
+  "No. Meetings are by Zoom or phone because that is what works around two jobs and a toddler, and everything you decide is written down so you can explain it to your spouse without me in the room."),
 ]
 GEO_SERVICE["financial-advisor-mauldin-sc.html"] = ("Financial planning", "Financial planning")
 GEO_CITY["financial-advisor-mauldin-sc.html"] = "Mauldin"
@@ -2501,6 +2587,9 @@ for i,(slug,title,desc,body) in enumerate(PAGES):
 # runs on every page rather than per template.
 for slug,title,desc,body in PAGES:
     body = body.replace(" data-rv", "").replace(" data-magnetic", "").replace(" stagger", "")
+    # 2026-12 redesign: headings are titles, not sentences, so no closing period
+    # on any h1/h2/h3 (question marks stay). One rule sitewide instead of per page.
+    body = re.sub(r'\.(\s*</h[123]>)', r'\1', body)
     (OUT/slug).write_text(shell(slug,title,desc,body,extra_ld=page_ld(slug)),encoding="utf-8")
     print("wrote",slug)
 print("done:",len(PAGES),"pages")
