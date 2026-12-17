@@ -135,9 +135,9 @@
     });
   }
 
-  // The newsletter checkbox posts Lead.Newsletter_Enrolled__c (00NbV000003Urbb) itself, the same way
-  // the SMS consent checkbox posts 00NbV000003ZxDB. Web-to-Lead binds by field id, not API name, so
-  // the box has to carry the id or the opt-in is silently discarded.
+  // The newsletter checkbox posts Lead.Newsletter_Enrolled__c (00NbV000003Urbb) itself.
+  // Web-to-Lead binds by field id, not API name, so the box has to carry the id or the opt-in is
+  // silently discarded.
   //
   // The opt-in flag must NOT be re-added as a hidden field here. An unticked checkbox submits nothing,
   // which is the whole mechanism; writing the flag from script would post an opt-in for someone who
@@ -149,14 +149,6 @@
     ensureHidden(form, '00NbV000003Urbc', 'Active'); // Lead.Newsletter_Status__c
     ensureHidden(form, '00NbV000003Urba', today); // Lead.Newsletter_Enrolled_Date__c
   }
-
-  // `applySmsConsentField` was removed rather than repaired. It read a checkbox named
-  // `sms_consent_display`, which stopped existing when the SMS mapping was fixed to post the field id
-  // directly — so `optedIn` was false on every submit and the function fell through to
-  // `existing.remove()`, stripping the real 00NbV000003ZxDB checkbox out of the form before it posted.
-  // A client who ticked "I consent to receive text messages" had that consent deleted on the way out.
-  // The checkbox carries the field itself and there are no companion fields to stamp, so the correct
-  // amount of script here is none.
 
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
