@@ -14,6 +14,22 @@ Redirect 301 /mobile.html https://rcowealth.com/
 Redirect 301 /index.htm https://rcowealth.com/
 Redirect 301 /sms-terms.html https://rcowealth.com/privacy.html
 
+# Retired build folders and preview files from the May-Aug 2026 rebuilds.
+# Google still requests these, so 301 each to the live page it became
+# instead of letting it 404. Most specific rules first (first match wins).
+RedirectMatch 301 ^/(?:publish-candidate|review-build)-[^/]+/about(?:/index\.html)?/?$ https://rcowealth.com/advisor.html
+RedirectMatch 301 ^/(?:publish-candidate|review-build)-[^/]+/contact/index\.html$ https://rcowealth.com/contact.html
+RedirectMatch 301 ^/(?:publish-candidate|review-build)-[^/]+/(?:services|blank-1)(?:/index\.html)?/?$ https://rcowealth.com/services.html
+RedirectMatch 301 ^/(?:publish-candidate|review-build)-[^/]+/(?:index\.html)?$ https://rcowealth.com/
+RedirectMatch 301 ^/(?:publish-candidate|review-build)-[^/]+/(.+)$ https://rcowealth.com/$1
+RedirectMatch 301 ^/rebuild/calculator\.html$ https://rcowealth.com/life-insurance-calculator.html
+RedirectMatch 301 ^/rebuild/(?:hero\.html|index\.html)?$ https://rcowealth.com/
+RedirectMatch 301 ^/rebuild/(.+)$ https://rcowealth.com/$1
+RedirectMatch 301 ^/staging(?:/.*)?$ https://rcowealth.com/
+RedirectMatch 301 ^/(?:direction|hero)-preview\.html$ https://rcowealth.com/
+RedirectMatch 301 ^/live-qa-[^/]+(?:/.*)?$ https://rcowealth.com/
+Redirect 301 /terms.html https://rcowealth.com/disclosures.html
+
 # One origin. The quote flow and attribution live in sessionStorage, which does
 # not cross www. and the apex, so send www. to the apex before anything runs.
 RewriteEngine On
