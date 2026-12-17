@@ -367,6 +367,16 @@ FTCTA = """    <div class="ftcta">
     </div>
 """
 
+WEALTHY = {"wealth.html","investment-management-greenville-sc.html","retirement-planning-greenville-sc.html","financial-advisor-greenville-sc.html","financial-advisor-mauldin-sc.html"}
+def stick_links(slug):
+    """Phone action bar: the gold button matches what the page is about."""
+    if slug in WEALTHY:
+        return '<a href="/planning.html">Plans</a>\n  <a class="go" href="/book.html?type=intro">Book a review</a>'
+    if slug in ("planning.html","start-plan.html"):
+        return '<a href="/book.html?type=intro">Book</a>\n  <a class="go" href="/planning.html#tiers">Compare plans</a>'
+    go = '#see-rates' if slug == 'life-insurance-quote.html' else '/life-insurance-quote.html'
+    return f'<a href="/book.html?type=intro">Book</a>\n  <a class="go" href="{go}">See my rates</a>'
+
 def shell(slug, title, desc, body, canvas=False, extra_ld=""):
     nav = "\n".join(
         f'      <a href="{h}"{" aria-current=\"page\"" if h==slug else ""}>{t}</a>'
@@ -474,8 +484,7 @@ def shell(slug, title, desc, body, canvas=False, extra_ld=""):
 </footer>
 <nav class="stick" aria-label="Quick actions">
   <a href="tel:+18643653335">Call</a>
-  <a href="/book.html?type=intro">Book</a>
-  <a class="go" href="{'#see-rates' if slug == 'life-insurance-quote.html' else '/life-insurance-quote.html'}">See my rates</a>
+  {stick_links(slug)}
 </nav>
 <script src="rco.js?v={asset_v('rco.js')}"></script>
 <script src="/campaign-tracking.js?v={asset_v('campaign-tracking.js')}" defer></script>
@@ -711,6 +720,114 @@ def page_ld(slug):
 
 
 # ---------------------------------------------------------------- HOME
+
+# ---------------------------------------------------------------- VISUALS (2026-12-17 draft)
+# Product visuals built in HTML so they stay sharp, scale on phones and need no
+# image files. Every one is labeled as a sample with made-up names and numbers.
+# Screen readers get one summary sentence (role="img" + aria-label), not the
+# fake figures.
+SAMPLE_PLAN = """<figure class="viz">
+  <div class="doc" role="img" aria-label="Sample page from a written household plan: where the family stands today and four next steps in order. Names and numbers are made up.">
+    <div class="doc-hd"><span class="doc-brand">Rae &amp; Co Capital</span><span class="doc-tag">Sample</span></div>
+    <p class="doc-title">Household plan</p>
+    <p class="doc-for">Prepared for Jordan and Casey &middot; page 2 of 14</p>
+    <p class="doc-h">Where you stand today</p>
+    <div class="doc-stats">
+      <div><b>$7,400</b><span>Monthly take-home</span></div>
+      <div><b>$6,150</b><span>Monthly spending</span></div>
+      <div><b>2.1 mo</b><span>Emergency fund</span></div>
+    </div>
+    <div class="doc-bar"><span style="width:52%"></span><em>Emergency fund: 2.1 of 4 months</em></div>
+    <p class="doc-h">Your next steps, in order</p>
+    <ol class="doc-steps">
+      <li><b>Build the emergency fund to 4 months</b><span>About $11,700 more, before any extra investing</span></li>
+      <li><b>Add $500,000 of 20-year term for Jordan</b><span>Work coverage ends if the job does</span></li>
+      <li><b>Raise the 401(k) to 6% to get the full match</b><span>Currently at 3%</span></li>
+      <li><b>Name beneficiaries on every account</b><span>Two 401(k)s and the work life policy</span></li>
+    </ol>
+  </div>
+  <figcaption>A sample page from a written plan. Names and numbers are made up.</figcaption>
+</figure>"""
+
+QUOTE_MOCK = """<figure class="viz">
+  <a class="qmock" href="/life-insurance-quote.html" aria-label="See your real rates. Pictured: an illustration of the quote screen with term life prices from several carriers side by side, cheapest first. Not a real quote.">
+    <div class="qm-hd"><b>Your term quotes</b><span class="doc-tag">Illustration</span></div>
+    <p class="qm-for">Age 35 &middot; non-smoker &middot; $500,000 &middot; 20-year term</p>
+    <div class="qm-row best"><span class="qm-c">Carrier A</span><span class="qm-p">$24.10<small>/mo</small></span><span class="qm-btn">Apply</span></div>
+    <div class="qm-row"><span class="qm-c">Carrier B</span><span class="qm-p">$25.35<small>/mo</small></span><span class="qm-btn o">Apply</span></div>
+    <div class="qm-row"><span class="qm-c">Carrier C</span><span class="qm-p">$26.80<small>/mo</small></span><span class="qm-btn o">Apply</span></div>
+    <div class="qm-row"><span class="qm-c">Carrier D</span><span class="qm-p">$28.95<small>/mo</small></span><span class="qm-btn o">Apply</span></div>
+    <p class="qm-foot">Health questions answered once &middot; e-sign online &middot; I review it before it goes in</p>
+    <span class="qm-cta">See your real rates <i>&rarr;</i></span>
+  </a>
+  <figcaption>What the quote screen looks like. An illustration, not a quote: your price depends on age, health and underwriting.</figcaption>
+</figure>"""
+
+PAYCHECK_MOCK = """<figure class="viz">
+  <div class="doc pay" role="img" aria-label="Sample retirement paycheck: monthly income from Social Security and a planned portfolio draw, with a cash reserve. Numbers are made up and no returns are projected.">
+    <div class="doc-hd"><span class="doc-brand">Rae &amp; Co Capital</span><span class="doc-tag">Sample</span></div>
+    <p class="doc-title">Your retirement paycheck</p>
+    <p class="doc-for">Monthly, in today's dollars</p>
+    <div class="pay-row"><span><i></i>Social Security, both of you</span><b>$3,900</b></div>
+    <div class="pay-row"><span><i class="g"></i>Planned draw, IRA first</span><b>$2,600</b></div>
+    <div class="pay-row tot"><span>Total each month</span><b>$6,500</b></div>
+    <div class="pay-split" aria-hidden="true"><i style="flex:39"></i><i style="flex:26"></i></div>
+    <div class="pay-note"><b>Cash reserve</b><span>18 months of draws set aside to cover a down market</span></div>
+  </div>
+  <figcaption>A sample of how a retirement income plan is laid out. Numbers are made up and no returns are projected.</figcaption>
+</figure>"""
+
+DEBT_PLAN = """<figure class="viz">
+  <div class="doc" role="img" aria-label="Sample page from a Foundations plan: four debts ranked by interest rate, with which to pay off first. Names and numbers are made up.">
+    <div class="doc-hd"><span class="doc-brand">Rae &amp; Co Capital</span><span class="doc-tag">Sample</span></div>
+    <p class="doc-title">Pay down or invest?</p>
+    <p class="doc-for">Prepared for Sam &middot; Foundations plan, page 3 of 6</p>
+    <p class="doc-h">Your debts, ranked by what they cost you</p>
+    <div class="dtab">
+      <div class="dt-h"><span>Debt</span><span>Rate</span><span>What to do</span></div>
+      <div class="dt-r first"><span>Credit card<small>$4,200</small></span><span>22.9%</span><span><b>Pay off first</b></span></div>
+      <div class="dt-r"><span>Car loan<small>$14,600</small></span><span>6.4%</span><span>Extra payments next</span></div>
+      <div class="dt-r"><span>Student loan<small>$21,000</small></span><span>4.1%</span><span>Minimum only</span></div>
+      <div class="dt-r"><span>Mortgage<small>$212,000</small></span><span>3.25%</span><span>Minimum only</span></div>
+    </div>
+    <div class="pay-note"><b>The extra $400 a month</b><span>Goes to the card until it's gone, then the car loan. Keep the 401(k) at the full match the whole time.</span></div>
+  </div>
+  <figcaption>A sample page from a Foundations plan. Names and numbers are made up.</figcaption>
+</figure>"""
+
+def sc_photo(name, alt, place, cls=""):
+    return (f'<figure class="scph {cls}"><img src="/assets/sc/{name}-sm.jpg" '
+            f'srcset="/assets/sc/{name}-sm.jpg 900w, /assets/sc/{name}.jpg 1800w" '
+            f'sizes="(max-width:700px) 100vw, 40vw" alt="{alt}" loading="lazy" decoding="async">'
+            f'<figcaption>{place}</figcaption></figure>')
+
+SC_BAND = """<section class="section scband" aria-labelledby="sc-h">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="sc-h">From the Upstate to the coast</h2>
+      <p>I'm based in Greenville County and work with families across South Carolina by phone and video. Same adviser, same prices, wherever you live.</p>
+    </div>
+    <div class="scgrid">
+      """ + sc_photo("greenville-falls-park","The falls at Falls Park on the Reedy in downtown Greenville","Falls Park, Greenville","big fp") + """
+      """ + sc_photo("congaree-boardwalk","The boardwalk trail through the forest at Congaree National Park","Congaree National Park") + """
+      """ + sc_photo("charleston-ravenel-bridge","The Ravenel Bridge at sunset, seen from Mount Pleasant","Charleston") + """
+    </div>
+  </div>
+</section>"""
+
+SC_DUO = """<section class="section scband" aria-labelledby="sc2-h">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="sc2-h">Working with families across South Carolina</h2>
+      <p>Greenville is home, and every meeting happens by phone or video, so a family in Charleston gets the same adviser and the same prices as one in Greenville.</p>
+    </div>
+    <div class="scgrid duo">
+      """ + sc_photo("greenville-downtown","Downtown Greenville with Paris Mountain in the distance","Downtown Greenville") + """
+      """ + sc_photo("charleston-oak-avenue","A dirt road under an arch of live oaks in the Lowcountry","Lowcountry oaks") + """
+    </div>
+  </div>
+</section>"""
+
 HOME = """
 <section class="hero">
   <div class="wrap grid-h">
@@ -752,7 +869,7 @@ HOME = """
         <p class="price">No cost to quote</p>
         <p class="per">Paid by carrier commission</p>
         <p class="desc">Compare quotes from more than 40 carriers, then apply and sign online. I review your application before it goes to the carrier.</p>
-        <span class="go">Life insurance <i>&rarr;</i></span>
+        <span class="go">Compare quotes <i>&rarr;</i></span>
       </a>
       <a class="way" href="planning.html">
         <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></i>
@@ -760,7 +877,7 @@ HOME = """
         <p class="price">$750 to $3,000</p>
         <p class="per">One flat fee, paid once</p>
         <p class="desc">The fee depends on how much the plan covers. There is no ongoing commitment and nothing to buy.</p>
-        <span class="go">Planning fees <i>&rarr;</i></span>
+        <span class="go">See what each plan covers <i>&rarr;</i></span>
       </a>
       <a class="way" href="wealth.html">
         <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg></i>
@@ -768,7 +885,7 @@ HOME = """
         <p class="price">1% a year</p>
         <p class="per">$750 annual minimum</p>
         <p class="desc">Ongoing portfolio management with financial planning included at no extra charge.</p>
-        <span class="go">Investment management <i>&rarr;</i></span>
+        <span class="go">How management works <i>&rarr;</i></span>
       </a>
     </div>
     <div class="paid">
@@ -825,16 +942,17 @@ HOME = """
 </section>
 
 <section class="section sand">
-  <div class="wrap">
-    <div class="shead">
+  <div class="wrap hiw">
+    <div>
       <h2>How it works</h2>
-      <p>There's no obligation at any step. You can stop whenever you have the answer you came for.</p>
+      <p class="lede">There's no obligation at any step. You can stop whenever you have the answer you came for.</p>
+      <ol class="vsteps">
+        <li><span class="n">1</span><div><h3>See your numbers</h3><p>Use the calculator above, or compare life insurance quotes on your own. You can see rates without a phone call.</p></div></li>
+        <li><span class="n">2</span><div><h3>Talk it through</h3><p>Book a free 30-minute call. We'll go over your goals, what you already have, and whether I'm the right fit.</p></div></li>
+        <li><span class="n">3</span><div><h3>Get a plan you can act on</h3><p>A written plan with your next steps in order, like the sample here. Or apply for coverage, or simply take what you learned.</p></div></li>
+      </ol>
     </div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>See your numbers</h3><p>Use the calculator above, or compare life insurance quotes on your own. You can see rates without a phone call.</p></div>
-      <div class="step"><span class="n">2</span><h3>Talk it through</h3><p>Book a free 30-minute call. We'll go over your goals, what you already have, and whether I'm the right fit.</p></div>
-      <div class="step"><span class="n">3</span><h3>Decide what's right for you</h3><p>Apply for coverage, start a flat-fee plan, or simply take what you learned. If you don't need what I offer, I'll tell you.</p></div>
-    </div>
+    """ + SAMPLE_PLAN + """
   </div>
 </section>
 
@@ -842,7 +960,7 @@ HOME = """
   <div class="wrap money">
     <div>
       <h2>Investments and retirement income</h2>
-      <p class="lede">Your portfolio is built around what the money is for. Much of the work is on the income side: which account to draw from first, when to claim Social Security, and how much cash to keep so a bad year doesn't force a sale.</p>
+      <p class="lede">Your portfolio is built around what the money is for. Much of the work is on the income side: which account to draw from first, when to claim Social Security, and how much cash to keep on hand for a down market.</p>
       <div class="feecard"><span class="big">1%</span><p><b>A year on the assets I manage,</b> with a $750 annual minimum. Financial planning is included.</p></div>
       <div class="acts" style="margin-top:26px">
         <a class="btn btn-ink" href="wealth.html">How management works <span class="arr">&rarr;</span></a>
@@ -879,21 +997,25 @@ HOME = """
     </div>
   </div>
 </section>
+""" + SC_BAND + """
 {CARRIERWALL}
 {HOMEFORM}
 """
 
 # ---------------------------------------------------------------- WEALTH
 WEALTH = """
-<section class="section" style="padding-bottom:0">
-  <div class="wrap">
-    <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06;max-width:22ch">Investment management and retirement income, at Schwab, in your name.</h1>
+<section class="section phero">
+  <div class="wrap split a">
+   <div>
+    <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06">Investment management and retirement income, at Schwab, in your name.</h1>
     <p class="lede">The fee is 1% per year of the assets I manage, with a $750 annual minimum, and financial planning is included. Most of the work is not picking funds. It is deciding which account to draw from first, when to take Social Security, how much cash to hold so a bad year does not force a sale, and not selling at the bottom.</p>
     <div class="acts">
       <a class="btn btn-ink" href="book.html?type=intro" target="_blank" rel="noopener">Book a portfolio review <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="#tool">Check your retirement number first</a>
     </div>
     <p style="margin:22px 0 0;font:400 14px/1.7 var(--sans);color:var(--muted)">Accounts are held at Charles Schwab in your name. I never hold your money. No commissions on investments and no products to buy.</p>
+   </div>
+   """ + PAYCHECK_MOCK + """
   </div>
 </section>
 
@@ -920,21 +1042,21 @@ WEALTH = """
         <input type="range" id="wPot" min="0" max="2000000" step="10000" value="150000" aria-label="Amount saved so far"></div>
       <div class="frow"><label for="wAdd">Added each month <output id="wAddOut">$1,000</output></label>
         <input type="range" id="wAdd" min="0" max="6000" step="50" value="1000" aria-label="Added each month"></div>
-      <div class="frow"><label for="wRet">Growth you assume <output id="wRetOut">6.0%</output></label>
-        <input type="range" id="wRet" min="2" max="9" step="0.5" value="6" aria-label="Assumed annual growth rate"></div>
+      <div class="frow"><label for="wRet">Growth after inflation <output id="wRetOut">4.0%</output></label>
+        <input type="range" id="wRet" min="0" max="7" step="0.5" value="4" aria-label="Assumed annual growth rate after inflation"></div>
       <div class="frow"><label for="wWant">Income you want <output id="wWantOut">$6,000/mo</output></label>
         <input type="range" id="wWant" min="1000" max="20000" step="250" value="6000" aria-label="Monthly income you want in retirement"></div>
       <div class="wresult" aria-live="polite">
-        <p class="rlabel" id="wLabel">Monthly income this plan supports</p>
+        <p class="rlabel" id="wLabel">Monthly income these numbers support, in today's dollars</p>
         <p class="rbig" id="wNum">$0</p>
         <p class="wbar" aria-hidden="true"><span id="wFill"></span></p>
         <div class="rline"><span>Income you want</span><b id="wWantEcho">$0</b></div>
         <div class="rline"><span id="wGapLabel">Short each month</span><b id="wGap">$0</b></div>
         <div class="ractions" style="margin-top:18px">
-          <a class="btn btn-gold" id="wCta" href="contact.html">Close the gap <span class="arr">&rarr;</span></a>
+          <a class="btn btn-gold" id="wCta" href="contact.html">Have the numbers checked <span class="arr">&rarr;</span></a>
         </div>
       </div>
-      <p class="fine" id="wFine">An illustration built only from the numbers above, using your growth assumption and a 4% withdrawal rate. It is not a projection of any actual portfolio, not a promise of returns, and not individualized advice. It ignores taxes, fees, Social Security and inflation.</p>
+      <p class="fine" id="wFine">An illustration built only from the numbers above, using your growth assumption and a 4% withdrawal rate. Growth is after inflation, so every figure is in today's dollars. It is not a projection of any actual portfolio, not a promise of returns, and not individualized advice. It ignores taxes, fees and Social Security.</p>
     </div>
   </div>
 </section>
@@ -956,7 +1078,7 @@ WEALTH = """
   </div>
 </section>
 
-<section class="section dark">
+<section class="section cream">
   <div class="wrap center">
     <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08">The fee: 1% a year on the accounts I manage.</h2>
     <p class="lede" style="margin-left:auto;margin-right:auto">$750 annual minimum, billed quarterly in arrears under a signed advisory agreement. It applies only to the accounts I manage. Management clients never pay the flat planning fees. Insurance is priced separately on its own page. There is no commission on investments and no sales quota behind me.</p>
@@ -976,15 +1098,18 @@ WEALTH = """
 
 # ---------------------------------------------------------------- PROTECTION
 PROTECTION = """
-<section class="section" style="padding-bottom:0">
-  <div class="wrap">
-    <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06;max-width:22ch">Life insurance, disability and long-term care, explained before you buy.</h1>
+<section class="section phero">
+  <div class="wrap split a">
+   <div>
+    <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06">Life insurance, disability and long-term care, explained before you buy.</h1>
     <p class="lede">Pick a product below. Each one says what it solves, what it costs you, and when it is the wrong tool. When you are ready, you can price term coverage from more than 40 carriers on this site without a phone call.</p>
     <div class="acts">
       <a class="btn btn-gold" href="/life-insurance-quote.html">See my rates <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="life-insurance-calculator.html">Work out how much you need</a>
     </div>
     <p style="margin:22px 0 0;font:400 14px/1.7 var(--sans);color:var(--muted)">I am licensed for life, accident and health insurance in South Carolina and paid by commission on what is placed. Term pays me the least, and it is still what I recommend for most households under 50.</p>
+   </div>
+   """ + QUOTE_MOCK + """
   </div>
 </section>
 
@@ -1009,7 +1134,7 @@ PROTECTION = """
 """
 
 CARRIERWALL = """
-<section class="section dark">
+<section class="section cream cwall">
   <div class="wrap center">
     <h2 class="cclaim" data-rv>More than 40 life insurance carriers, one application.</h2>
     <p class="lede" data-rv style="margin:14px auto 0;max-width:56ch">You answer the health questions once and see the pricing I see. Which carriers can write your case depends on your age, health and the product.</p>
@@ -1086,7 +1211,7 @@ TIERS = [
 ]
 def tier_html(t):
     name,price,forwho,bullets,link,cta,best=t
-    badge='<p class="tbadge">Most chosen</p>' if best else ''
+    badge='<p class="tbadge">Fits most couples</p>' if best else ''
     lis="".join(f"<li>{b}</li>" for b in bullets)
     return f"""<div class="tier{' best' if best else ''}">{badge}
         <p class="ttag">{name}</p>
@@ -1097,27 +1222,31 @@ def tier_html(t):
       </div>"""
 
 PLANNING = """
-<section class="section" style="padding-bottom:0">
-  <div class="wrap center">
-    <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06;max-width:24ch;margin-left:auto;margin-right:auto">A written financial plan for a flat fee: $750, $2,000 or $3,000.</h1>
-    <p class="lede" style="margin-left:auto;margin-right:auto;margin-bottom:0">Prices are on this page and you can pay by card and start today, with no discovery call first. If I manage your investments, planning is already included in the 1% fee. These flat fees are for people who will run the plan themselves.</p>
+<section class="section phero">
+  <div class="wrap split a">
+    <div>
+      <h1 style="font-size:clamp(36px,4.4vw,60px);line-height:1.06">A written financial plan for a flat fee: $750, $2,000 or $3,000.</h1>
+      <p class="lede">Prices are on this page and you can pay by card and start today, with no discovery call first. If I manage your investments, planning is already included in the 1% fee. These flat fees are for people who will run the plan themselves.</p>
+      <div class="acts"><a class="btn btn-ink" href="#tiers">Compare the three plans <span class="arr">&rarr;</span></a><a class="btn-line" href="book.html?type=intro">Or book a free call first</a></div>
+    </div>
+    """ + DEBT_PLAN + """
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="tiers">
   <div class="wrap">
     <div class="tiergrid">
       """ + "\n      ".join(tier_html(t) for t in TIERS) + """
     </div>
     <p class="tnote" data-rv>Paying starts the engagement. The written planning agreement follows by email the same day for signature, and the discovery meeting is part of the work rather than a sales call you have to pass first.</p>
-    <p style="margin:22px auto 0;max-width:80ch;text-align:center;font:400 12px/1.65 var(--sans);color:var(--muted)" data-rv>Every tier is a one-time engagement completed within six months; it is not a subscription. The flat fee is agreed in writing before any work begins. If we stop early, any unearned prepaid portion is returned. Insurance is optional and never required through the firm. Planning is analysis and education; there are no performance promises, and investing involves risk including loss of principal. <b>What is not included, in any tier:</b> tax preparation, legal documents, trade execution, and ongoing investment management. Management is a separate engagement at 1% per year of assets under management, and it includes planning, so these flat fees apply only when planning is bought on its own. I will tell you plainly if you do not need management.</p>
+    <p class="tfine" data-rv>Every tier is a one-time engagement completed within six months; it is not a subscription. The flat fee is agreed in writing before any work begins. If we stop early, any unearned prepaid portion is returned. Insurance is optional and never required through the firm. Planning is analysis and education; there are no performance promises, and investing involves risk including loss of principal. <b>What is not included, in any tier:</b> tax preparation, legal documents, trade execution, and ongoing investment management. Management is a separate engagement at 1% per year of assets under management, and it includes planning, so these flat fees apply only when planning is bought on its own. I will tell you plainly if you do not need management.</p>
   </div>
 </section>
 
-<section class="section cream">
-  <div class="wrap center">
+<section class="section" style="padding-top:0">
+  <div class="wrap center notsure">
     <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08">Not sure which one?</h2>
-    <p class="lede" style="margin-left:auto;margin-right:auto">Most households pick Household. If you have one or two questions, Foundations is enough. If in doubt, email me a sentence about your situation and I will tell you the cheaper answer when it is the right one.</p>
+    <p class="lede" style="margin-left:auto;margin-right:auto">Household fits most couples with a few moving parts. If you have one or two questions, Foundations is enough. If in doubt, email me a sentence about your situation and I will tell you the cheaper answer when it is the right one.</p>
     <div class="acts" style="justify-content:center">
       <a class="btn btn-ink" href="mailto:info@rcowealth.com?subject=Which%20planning%20tier%20fits%3F">Email me which one fits <span class="arr">&rarr;</span></a>
       <a class="btn-line" href="wealth.html">Or see ongoing management</a>
@@ -1138,7 +1267,7 @@ ADVISOR = """
     <div>
       <h1 style="font-size:clamp(40px,5vw,68px);line-height:1.04">Tyler Krause</h1>
       <p style="font:400 16px/1.6 var(--sans);color:var(--muted);margin:0 0 24px">Founder, Rae &amp; Co Capital. Series 65 investment adviser. Licensed for life, accident and health insurance in South Carolina. U.S. Marine Corps veteran.</p>
-      <p class="lede">I started Rae &amp; Co in 2025 after a career at State Farm and a master's degree in psychology. I keep the firm small on purpose. The person who builds your plan is the same person who answers your call, and you won't be handed off after the first meeting.</p>
+      <p class="lede">I started Rae &amp; Co in 2025 after a career at State Farm and a master's degree in psychology. I keep the firm small on purpose. From the first call to the yearly review, you deal with me.</p>
       <p class="lede">I work with families, veterans and business owners across South Carolina, by phone and video, on a schedule that fits around work and kids.</p>
       <div class="acts"><a class="btn btn-ink" href="book.html?type=intro" target="_blank" rel="noopener">Book a call <span class="arr">&rarr;</span></a>
         <a class="btn-line" href="planning.html">See planning fees</a></div>
@@ -1151,7 +1280,7 @@ ADVISOR = """
     <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08;max-width:22ch">How I work.</h2>
     <div class="grid g3" style="margin-top:30px">
       <div class="card"><h3>The gap is rarely knowledge</h3>
-        <p>I went back for a master&rsquo;s in psychology because I kept watching capable people know the right answer and not act on it. Understanding why is more useful than repeating the answer louder.</p></div>
+        <p>Most people already know they should save more or buy coverage. What stops them is usually time, fear or too many choices at once, so my plans spell out one next step and make it easy to take.</p></div>
       <div class="card"><h3>Coverage before growth</h3>
         <p>A portfolio does not survive an uninsured disaster. Protection is the cheapest and least glamorous part of a plan, and it decides whether the rest survives a bad year.</p></div>
       <div class="card"><h3>No handoffs</h3>
@@ -1174,7 +1303,9 @@ ADVISOR = """
   </div>
 </section>
 
-<section class="section dark">
+""" + SC_DUO + """
+
+<section class="section cream">
   <div class="wrap">
     <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.08;max-width:18ch">What I will not do.</h2>
     <p class="lede">You learn more about an adviser from what they refuse than from a list of services. The details behind each of these are in Form CRS and on the disclosures page.</p>
@@ -1193,7 +1324,7 @@ ADVISOR = """
     <div class="badges" style="border-top:0;padding-top:8px">
       <div class="badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <b>Since 2012</b><span>Insurance and financial services</span></div>
+        <b>10+ years</b><span>Insurance and financial services</span></div>
       <div class="badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10h18L12 4 3 10z"/></svg>
         <b>Series 65</b><span>Investment Adviser Representative, fiduciary standard on advisory work</span></div>
@@ -1205,8 +1336,8 @@ ADVISOR = """
       <span><b>Licensed</b>South Carolina Life, Accident &amp; Health</span>
       <span><b>Credential</b>Certified Corporate Financial Planning Analyst (CCFPA)</span>
       <span><b>Education</b>M.S. in Psychology, Arizona State University</span>
-      <span><b>Service</b>U.S. Marine Corps infantry, 2008 to 2012, Iraq and Afghanistan</span>
-      <span><b>Before this</b>State Farm, 2012 to 2021</span>
+      <span><b>Service</b>U.S. Marine Corps infantry, Iraq and Afghanistan</span>
+      <span><b>Before this</b>State Farm, before founding Rae &amp; Co</span>
       <a href="form-crs.html"><b>Filed</b>Form CRS and disclosures, in full</a>
     </div>
   </div>
@@ -1397,7 +1528,7 @@ TYPES = [
   [("What it solves","A mortgage, the years until children are grown, a business loan, an income that other people depend on."),
    ("What it costs you","Nothing builds up. When the term ends you have paid for protection you did not use, which is how insurance is supposed to work."),
    ("When it is wrong","When the need genuinely never ends, or when the policy has a job to do inside an estate or a business succession.")],
-  "Where most people land","For most households under 50 with a mortgage and dependents, term does the job, and the money not spent on premium is usually better invested elsewhere. We will say that even though it pays us the least."),
+  "Where most people land","For most households under 50 with a mortgage and dependents, term does the job, and the money not spent on premium is usually better invested elsewhere. I will say that even though it pays me the least."),
 
  ("Permanent","Whole life",
   "Coverage for your whole life with a premium that does not change and a cash value that grows at a rate the insurer sets. Predictable, and expensive relative to term for the same death benefit.",
@@ -1475,7 +1606,7 @@ def types_page():
 </section>
 {"".join(blocks)}
 {faq_block("types-of-life-insurance.html", "", "Questions people ask when choosing between them.")}
-<section class="section dark">
+<section class="section cream">
   <div class="wrap">
     <h2 style="font-size:clamp(28px,3.2vw,42px);line-height:1.1;max-width:22ch">How I am paid, so you can weigh the advice.</h2>
     <p class="lede" data-rv style="max-width:76ch">Rae &amp; Co Capital is compensated by commission on insurance placed. Different products pay different amounts, and permanent products generally pay more than term. That is a conflict of interest, it is disclosed in our Form CRS and disclosures, and it is the reason the term section above says what it says.</p>

@@ -164,7 +164,7 @@
       l:'Coverage for a set number of years, usually 10, 20 or 30. If you die during the term, it pays. If you outlive it, it ends and pays nothing. That is the entire product, and it is why it costs the least per dollar of coverage by a wide margin.',
       s:'A mortgage, the years until children are grown, a business loan, an income that other people depend on.',
       c:'Nothing builds up. When the term ends you have paid for protection you did not use, which is how insurance is supposed to work.',
-      w:'For most households under 50 with a mortgage and dependents, term does the job. We say that even though it pays us the least.'},
+      w:'For most households under 50 with a mortgage and dependents, term does the job, and it is the cheapest coverage per dollar.'},
     di:{h:'Disability income',
       l:'Life insurance protects your family from losing you. Disability income protects them from losing your paycheck while you are still here, which is the likelier event during working years.',
       s:'The mortgage and the groceries during a long recovery, when the income stops but the bills do not.',
@@ -309,8 +309,8 @@
       wFill.style.background=pct>=1?'var(--gold)':(pct>=.7?'#c8a15a':'#b4763f');
 
       wLabel.textContent = yrs===0
-        ? 'Retiring now, this is what it supports each month'
-        : 'Monthly income this plan supports at ' + retAge;
+        ? 'Retiring now, this is what it supports each month, in today\'s dollars'
+        : 'Monthly income these numbers support at ' + retAge + ', in today\'s dollars';
 
       document.getElementById('wWantEcho').textContent = money(want)+'/mo';
       var gapEl=document.getElementById('wGap'), gapLab=document.getElementById('wGapLabel');
@@ -318,12 +318,12 @@
         gapLab.textContent='Surplus each month';
         gapEl.textContent='+'+money(supports-want);
         gapEl.classList.add('good');
-        wCta.innerHTML='Keep it that way <span class="arr">&rarr;</span>';
+        wCta.innerHTML='Have the numbers checked <span class="arr">&rarr;</span>';
       }else{
         gapLab.textContent='Short each month';
         gapEl.textContent=money(want-supports);
         gapEl.classList.remove('good');
-        wCta.innerHTML='Close the gap <span class="arr">&rarr;</span>';
+        wCta.innerHTML='Have the numbers checked <span class="arr">&rarr;</span>';
       }
     }
 
