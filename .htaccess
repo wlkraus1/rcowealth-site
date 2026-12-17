@@ -29,6 +29,9 @@ RedirectMatch 301 ^/staging(?:/.*)?$ https://rcowealth.com/
 RedirectMatch 301 ^/(?:direction|hero)-preview\.html$ https://rcowealth.com/
 RedirectMatch 301 ^/live-qa-[^/]+(?:/.*)?$ https://rcowealth.com/
 Redirect 301 /terms.html https://rcowealth.com/disclosures.html
+# Truncated inbound link Google found (GSC 404, crawled 2026-12-15): send any
+# cut-off /retirement-planning-... address to the real page.
+RedirectMatch 301 ^/retirement-planning-(?!greenville-sc\.html$).*$ https://rcowealth.com/retirement-planning-greenville-sc.html
 
 # One origin. The quote flow and attribution live in sessionStorage, which does
 # not cross www. and the apex, so send www. to the apex before anything runs.
