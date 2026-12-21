@@ -124,11 +124,14 @@ def lead_form(campaign, asset, purpose, heading, blurb, interest, next_step,
     is what routes the lead correctly in FSC - it is easy to miss because
     only the insurance pages set it."""
     i = lambda n: n + uid
+    # 2026-12 review: label the quote page's review form so FSC sourceDetail can tell it apart.
+    fname = ('\n      <input type="hidden" name="formName" value="life-review-request">'
+             if asset == "life-insurance-quote.html" and purpose == "life-insurance-planning" else "")
     flag = ('\n      <input type="hidden" name="00NbV000002pcrh" value="Yes">'
             if insurance else "")
     return f"""<form class="lform campaign-form contact-lead-form" data-rv id="leadForm{uid}"
           action="https://mac-mini.tail34488a.ts.net/" method="POST"
-          data-campaign="{campaign}" data-asset="{asset}" data-form-purpose="{purpose}">
+          data-campaign="{campaign}" data-asset="{asset}" data-form-purpose="{purpose}">{fname}
 {FORM_HIDDEN}
       <input type="hidden" name="00Nfn0000089jXZ" value="{interest}">{flag}
       <input type="hidden" name="preferred_next_step_display" value="{next_step}">
@@ -1669,6 +1672,7 @@ QUOTE = f"""
     <form class="lform campaign-form" id="ratesForm"
           action="https://mac-mini.tail34488a.ts.net/" method="POST"
           data-campaign="life-insurance-quote" data-asset="life-insurance-quote.html" data-form-purpose="life-insurance-quote-rates">
+      <input type="hidden" name="formName" value="life-rates-request">
       <input type="hidden" name="oid" value="00Dfn00000AW6kiEAD">
       <input type="hidden" name="retURL" value="https://rcowealth.com/your-rates.html">
       <input type="hidden" name="lead_source" value="Web">
