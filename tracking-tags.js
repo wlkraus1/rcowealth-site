@@ -1,8 +1,7 @@
 (() => {
-  // 2026-12-21: removed the Google Tag Manager loader (GTM-N49D7RC). That container belonged to
-  // another organization and sent visitor page views to its analytics and ad accounts.
-  // Only the firm's own GA4, Google Ads and Meta pixel load below. Do not re-add a GTM
-  // container without confirming the firm owns it.
+  // 2026-12-21: removed an unused tag container.
+  // Only the firm's own GA4, Google Ads and Meta pixel load below. Review any new tag
+  // container before adding it.
   const GA4_ID = 'G-HQTS4WYCQC';
   const GOOGLE_ADS_ID = 'AW-9718091691';
   const META_PIXEL_ID = '1272338378394957';
