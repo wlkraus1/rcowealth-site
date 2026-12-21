@@ -35,6 +35,7 @@
     if (captured.fbclid || source.includes('facebook') || source === 'fb' || ref.includes('facebook.com') || ref.includes('l.facebook.com')) return 'Facebook';
     if (source.includes('linkedin') || ref.includes('linkedin.com')) return 'LinkedIn';
     if (source.includes('youtube') || ref.includes('youtube.com') || ref.includes('youtu.be')) return 'YouTube';
+    if (source.includes('tiktok') || ref.includes('tiktok.com')) return 'TikTok';
     if (source.includes('backnine')) return 'BackNine';
     if (medium.includes('referral')) return 'Referral';
     return 'Website';
@@ -115,7 +116,7 @@
     if (captured.msclkid) return ['bing', 'cpc'];
     if (detail === 'Google Search') return ['google', 'organic'];
     if (detail === 'Bing Search') return ['bing', 'organic'];
-    if (['Facebook', 'Instagram', 'LinkedIn', 'YouTube'].includes(detail)) return [detail.toLowerCase(), 'social'];
+    if (['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'TikTok'].includes(detail)) return [detail.toLowerCase(), 'social'];
     if (detail === 'Referral') return ['referral', 'referral'];
     return ['rcowealth.com', 'website'];
   }

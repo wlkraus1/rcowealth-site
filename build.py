@@ -323,6 +323,9 @@ PAGE_SCRIPTS = {
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (!state.start) return;
     var body = new URLSearchParams(new FormData(form)); body.set('type', state.type); body.set('start', state.start);
+    // 2026-12-21: carry the visit's campaign tags so a booking is attributed like a form lead.
+    try { var at = JSON.parse(sessionStorage.getItem('raeCoCampaignAttribution') || '{}');
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'referrer', 'first_landing_page'].forEach(function (k) { if (at[k]) body.set(k, String(at[k]).slice(0, 200)); }); } catch (e2) {}
     submit.disabled = true; err.hidden = true;
     fetch(API, { method: 'POST', body: body }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (x) {
       submit.disabled = false;
