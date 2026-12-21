@@ -107,14 +107,28 @@
     return JSON.stringify(Object.fromEntries(Object.entries(meta).filter(([, value]) => value)), null, 0).slice(0, 240);
   }
 
+  // 2026-12-21: untagged visits used to default to google / cpc, so direct, organic and social
+  // visitors reached BackNine labelled as paid Google clicks. Paid only with a real ad click id.
+  function defaultSourceMedium() {
+    const detail = sourceDetail();
+    if (captured.gclid) return ['google', 'cpc'];
+    if (captured.msclkid) return ['bing', 'cpc'];
+    if (detail === 'Google Search') return ['google', 'organic'];
+    if (detail === 'Bing Search') return ['bing', 'organic'];
+    if (['Facebook', 'Instagram', 'LinkedIn', 'YouTube'].includes(detail)) return [detail.toLowerCase(), 'social'];
+    if (detail === 'Referral') return ['referral', 'referral'];
+    return ['rcowealth.com', 'website'];
+  }
+
   function hydrateBackNineQuoteLinks() {
     document.querySelectorAll('a[href*="app.back9ins.com/apply/rcowealth"]').forEach((link) => {
       let url;
       try { url = new URL(link.href); } catch { return; }
       const cta = link.dataset.quoteCta || url.searchParams.get('utm_content') || 'quote_cta';
+      const [defSource, defMedium] = defaultSourceMedium();
       const passthrough = {
-        utm_source: captured.utm_source || 'google',
-        utm_medium: captured.utm_medium || 'cpc',
+        utm_source: captured.utm_source || defSource,
+        utm_medium: captured.utm_medium || defMedium,
         utm_campaign: captured.utm_campaign || 'life-insurance-protection-review',
         utm_content: cta,
         utm_term: captured.utm_term || '',

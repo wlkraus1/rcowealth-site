@@ -1,19 +1,16 @@
 (() => {
-  const GTM_ID = 'GTM-N49D7RC';
+  // 2026-12-21: removed the Google Tag Manager loader (GTM-N49D7RC). That container belonged to
+  // another organization and sent visitor page views to its analytics and ad accounts.
+  // Only the firm's own GA4, Google Ads and Meta pixel load below. Do not re-add a GTM
+  // container without confirming the firm owns it.
   const GA4_ID = 'G-HQTS4WYCQC';
   const GOOGLE_ADS_ID = 'AW-9718091691';
   const META_PIXEL_ID = '1272338378394957';
   const w = window;
   w.dataLayer = w.dataLayer || [];
   w.gtag = w.gtag || function gtag(){ w.dataLayer.push(arguments); };
-  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
   const firstScript = document.getElementsByTagName('script')[0];
-  const gtmScript = document.createElement('script');
-  gtmScript.async = true;
-  gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
-  firstScript.parentNode.insertBefore(gtmScript, firstScript);
-
   const gaScript = document.createElement('script');
   gaScript.async = true;
   gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
@@ -66,6 +63,9 @@
     }
   }
 
+  // 2026-12-21: shared so the booking page and the calculator can report their own events.
+  w.raeTrack = pushEvent;
+
   function linkLabel(link) {
     return (link.dataset.trackingLabel || link.textContent || link.getAttribute('aria-label') || link.href || '')
       .replace(/\s+/g, ' ')
@@ -89,7 +89,7 @@
     document.querySelectorAll('a[href]').forEach((link) => {
       link.addEventListener('click', () => {
         const href = link.href || '';
-        if (/scheduler\.zoom\.us/i.test(href)) {
+        if (/scheduler\.zoom\.us|\/book\.html/i.test(href)) {
           pushEvent('schedule_click', { link_url: href, link_text: linkLabel(link) });
         } else if (/client\.schwab\.com|schwaballiance\.com|mutualofomaha\.com/i.test(href)) {
           pushEvent('client_portal_click', { link_url: href, link_text: linkLabel(link) });

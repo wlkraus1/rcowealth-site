@@ -330,6 +330,7 @@ PAGE_SCRIPTS = {
       form.hidden = true; timesWrap.hidden = true; daysEl.innerHTML = '';
       done.innerHTML = '<b>You are booked.</b> ' + x.d.title + ', ' + x.d.when + '. The Zoom link and a calendar invite are on their way to your email.' + (x.d.join_url ? ' <a href="' + x.d.join_url + '" target="_blank" rel="noopener">Zoom link</a>' : '');
       done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (window.raeTrack) window.raeTrack('generate_lead', { form_name: 'booking', meeting_type: state.type || '' });
     }).catch(function () { submit.disabled = false; err.innerHTML = fallback; err.hidden = false; });
   });
   var q = new URLSearchParams(location.search).get('type');

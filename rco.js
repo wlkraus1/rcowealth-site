@@ -240,12 +240,14 @@
         document.getElementById("gapNote").textContent="Your current coverage meets the estimate. Worth confirming it is not tied to your job.";}
     }
     var paintR=function(r){r.style.setProperty("--p",(+r.value-+r.min)/(+r.max-+r.min));};
+    /* 2026-12-21: report calculator use once per visit (no values are sent) */
+    var usedOnce=false, used=function(){if(usedOnce) return; usedOnce=true; if(window.raeTrack) window.raeTrack("calculator_used",{});};
     [].slice.call(document.querySelectorAll(".sf-range")).forEach(function(r){
       var t=document.getElementById(r.getAttribute("data-for")); if(!t) return;
-      r.addEventListener("input",function(){t.value=r.value;fmt(t);calc();paintR(r);});
+      r.addEventListener("input",function(){t.value=r.value;fmt(t);calc();paintR(r);used();});
       t.addEventListener("input",function(){var v=num(t.value);
         if(!isNaN(v)) r.value=v;   /* thumb parks at the end if the typed value is out of range */
-        calc();paintR(r);});
+        calc();paintR(r);used();});
       t.addEventListener("blur",function(){fmt(t);});
       paintR(r);
     });
