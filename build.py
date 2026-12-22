@@ -297,6 +297,7 @@ PAGE_SCRIPTS = {
     press(types, document.querySelector('.bk-type[data-type="' + type + '"]'));
     daysEl.innerHTML = '<p class="bk-note">Loading open times&hellip;</p>';
     fetch(API + '/slots?all=1&type=' + encodeURIComponent(type)).then(function (r) { return r.json(); }).then(function (d) {
+      if (state.type !== type) return; // a slower answer for the meeting type picked before this one
       state.title = d.title || '';
       daysEl.innerHTML = '';
       if (!d.days || !d.days.some(function (x) { return x.slots && x.slots.length; })) { daysEl.innerHTML = '<p class="bk-note">' + (d.unavailable ? fallback : 'No open times in the next three weeks. Call <a href="tel:+18643653335">864-365-3335</a> and we will find one.') + '</p>'; return; }
@@ -317,9 +318,9 @@ PAGE_SCRIPTS = {
           });
         }));
       });
-    }).catch(function () { daysEl.innerHTML = '<p class="bk-note">' + fallback + '</p>'; });
+    }).catch(function () { if (state.type === type) daysEl.innerHTML = '<p class="bk-note">' + fallback + '</p>'; });
   }
-  Array.prototype.forEach.call(types, function (b) { b.addEventListener('click', function () { load(b.getAttribute('data-type')); }); });
+  Array.prototype.forEach.call(types, function (b) { b.addEventListener('click', function () { err.hidden = true; load(b.getAttribute('data-type')); }); });
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (!state.start) return;
     var body = new URLSearchParams(new FormData(form)); body.set('type', state.type); body.set('start', state.start);
@@ -329,12 +330,12 @@ PAGE_SCRIPTS = {
     submit.disabled = true; err.hidden = true;
     fetch(API, { method: 'POST', body: body }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (x) {
       submit.disabled = false;
-      if (!x.ok || !x.d.ok) { err.textContent = (x.d && x.d.error) || 'That did not go through. Please try again.'; err.hidden = false; if (x.d && /taken/.test(x.d.error || '')) load(state.type); return; }
+      if (!x.ok || !x.d.ok) { err.textContent = (x.d && x.d.error) || 'That did not go through. Please try again.'; err.hidden = false; if (x.d && /taken/.test(x.d.error || '')) load(state.type); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       form.hidden = true; timesWrap.hidden = true; daysEl.innerHTML = '';
       done.innerHTML = '<b>You are booked.</b> ' + x.d.title + ', ' + x.d.when + '. The Zoom link and a calendar invite are on their way to your email.' + (x.d.join_url ? ' <a href="' + x.d.join_url + '" target="_blank" rel="noopener">Zoom link</a>' : '');
       done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (window.raeTrack) window.raeTrack('generate_lead', { form_name: 'booking', meeting_type: state.type || '' });
-    }).catch(function () { submit.disabled = false; err.innerHTML = fallback; err.hidden = false; });
+    }).catch(function () { submit.disabled = false; err.innerHTML = fallback; err.hidden = false; err.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   });
   var q = new URLSearchParams(location.search).get('type');
   load(['intro', 'life', 'protection', 'quarterly'].indexOf(q) >= 0 ? q : 'intro');
@@ -2645,6 +2646,7 @@ BOOK = """
       <h2 class="sub" style="margin:26px 0 12px">Pick a time <span class="bk-tz">(Eastern)</span></h2>
       <div class="bk-times" id="bkTimes"></div>
     </div>
+    <p class="bk-err" id="bkErr" role="alert" hidden></p>
     <form class="lform" id="bkForm" hidden style="margin-top:30px;max-width:620px">
       <h2 class="sub" id="bkSummary">Your details</h2>
       <label class="hp2" aria-hidden="true">Website<input name="website_url" autocomplete="off" tabindex="-1"></label>
@@ -2655,7 +2657,6 @@ BOOK = """
         <div class="fld2" style="grid-column:1/-1"><label for="bk_notes">Anything that helps me prepare <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="bk_notes" name="notes" rows="3"></textarea></div>
       </div>
       <button class="btn btn-gold" type="submit" id="bkSubmit" style="width:100%;margin-top:18px">Book it <span class="arr">&rarr;</span></button>
-      <p class="bk-err" id="bkErr" hidden></p>
       <p class="lfine">Booking a meeting does not create an advisory relationship and does not obligate you to buy anything. Your details go only to Rae &amp; Co Capital.</p>
     </form>
     <div class="callout" id="bkDone" hidden style="margin-top:30px"></div>
