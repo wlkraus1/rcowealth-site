@@ -126,7 +126,9 @@ def lead_form(campaign, asset, purpose, heading, blurb, interest, next_step,
     i = lambda n: n + uid
     # 2026-12 review: label the quote page's review form so FSC sourceDetail can tell it apart.
     fname = ('\n      <input type="hidden" name="formName" value="life-review-request">'
-             if asset == "life-insurance-quote.html" and purpose == "life-insurance-planning" else "")
+             if asset == "life-insurance-quote.html" and purpose == "life-insurance-planning" else
+             # rco.js fills this in (needs-calculator) when there is a result to send; that name triggers the estimate email.
+             '\n      <input type="hidden" name="formName" value="">' if purpose == "needs-calculator" else "")
     flag = ('\n      <input type="hidden" name="00NbV000002pcrh" value="Yes">'
             if insurance else "")
     return f"""<form class="lform campaign-form contact-lead-form" data-rv id="leadForm{uid}"

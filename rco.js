@@ -260,6 +260,16 @@
         var r=document.querySelector('.sf-range[data-for="'+id+'"]');
         if(r){r.value=v;paintR(r);}});})();
     calc();
+    /* Send the result along with "Price this amount". The form name is what triggers the estimate email,
+       so it is only set when the visitor worked out a number of their own (2026-12-22). */
+    var lf=document.querySelector('form[data-form-purpose="needs-calculator"]');
+    if(lf) lf.addEventListener("submit",function(){
+      var d=lf.querySelector('[name="description"]'), n=lf.querySelector('[name="formName"]');
+      if(!d||!n||!(usedOnce||/[?&](income|mortgage)=/.test(location.search))||d.value.indexOf("Estimated coverage gap:")>=0) return;
+      var t=function(id){return document.getElementById(id).textContent;};
+      d.value="Estimated coverage gap: "+t("gapOut")+"\nTotal need: "+t("needOut")+"\nExisting coverage: "+t("haveOut")+(d.value?"\n\nYour note: "+d.value:"");
+      n.value="needs-calculator";
+    },{capture:true});
   }
 
   /* Retirement income check. The AUM-side twin of the coverage instrument:
